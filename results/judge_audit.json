@@ -1,0 +1,1605 @@
+{
+  "seed": 20261216,
+  "model": "modelsell/claude-sonnet-5-5",
+  "positive_sample": 40,
+  "selected": 104,
+  "completed": 104,
+  "all_negatives_selected": 64,
+  "agreement_count": 102,
+  "agreement_rate": 0.9808,
+  "disagreements": [
+    {
+      "question_id": "6c49646a",
+      "primary_label": true,
+      "audit_label": false,
+      "audit_raw_response": "No. The response doesn't commit to 3,000 miles. It says the total is either 3,000 or 1,800 miles and declines to pick one. That hedge doesn't contain the correct answer as a definite result.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1025775,
+      "tokens": {
+        "input": 4,
+        "output": 69,
+        "cacheRead": 33570,
+        "cacheWrite": 39409,
+        "total": 73052
+      }
+    },
+    {
+      "question_id": "gpt4_70e84552_abs",
+      "primary_label": false,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1018119,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39392,
+        "total": 72140
+      }
+    }
+  ],
+  "items": [
+    {
+      "question_id": "031748ae_abs",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The model gives a number (4 engineers, with a range of 4–5) instead of saying the question can't be answered. It does note that the record shows Senior Software Engineer rather than Software Engineer Manager. But it still answers as if the premise held and doesn't conclude that the information is insufficient.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1024475,
+      "tokens": {
+        "input": 4,
+        "output": 97,
+        "cacheRead": 33570,
+        "cacheWrite": 39245,
+        "total": 72916
+      }
+    },
+    {
+      "question_id": "0977f2af",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1016225,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39291,
+        "total": 72868
+      }
+    },
+    {
+      "question_id": "099778bb",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10144,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39210,
+        "total": 72789
+      }
+    },
+    {
+      "question_id": "09ba9854",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10279,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39758,
+        "total": 73335
+      }
+    },
+    {
+      "question_id": "09ba9854_abs",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10228,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39554,
+        "total": 73131
+      }
+    },
+    {
+      "question_id": "0a995998",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1007319,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 38968,
+        "total": 71714
+      }
+    },
+    {
+      "question_id": "0e4e4c46",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10104189999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39084,
+        "total": 71832
+      }
+    },
+    {
+      "question_id": "10e09553",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014969,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39266,
+        "total": 72014
+      }
+    },
+    {
+      "question_id": "1568498a",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1009119,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39040,
+        "total": 71786
+      }
+    },
+    {
+      "question_id": "184da446",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1013719,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39216,
+        "total": 71964
+      }
+    },
+    {
+      "question_id": "1903aded",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10091689999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39042,
+        "total": 71788
+      }
+    },
+    {
+      "question_id": "1d4da289",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.102215,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39528,
+        "total": 73105
+      }
+    },
+    {
+      "question_id": "2698e78f_abs",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.101385,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39188,
+        "total": 72767
+      }
+    },
+    {
+      "question_id": "2788b940",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014525,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39215,
+        "total": 72794
+      }
+    },
+    {
+      "question_id": "28dc39ac",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10226,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39546,
+        "total": 73123
+      }
+    },
+    {
+      "question_id": "2b8f3739",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1020369,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39482,
+        "total": 72230
+      }
+    },
+    {
+      "question_id": "2e6d26dc",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1024194,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39643,
+        "total": 72389
+      }
+    },
+    {
+      "question_id": "311778f1",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014344,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39241,
+        "total": 71989
+      }
+    },
+    {
+      "question_id": "370a8ff4",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1017819,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39388,
+        "total": 72134
+      }
+    },
+    {
+      "question_id": "37f165cf",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10184439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39413,
+        "total": 72159
+      }
+    },
+    {
+      "question_id": "3a704032",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1017419,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39372,
+        "total": 72118
+      }
+    },
+    {
+      "question_id": "41275add",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response gives the correct video title but leaves out the link, https://www.youtube.com/watch?v=UfOvNlX9Hh0. The correct answer needs both the title and the link.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1023694,
+      "tokens": {
+        "input": 4,
+        "output": 63,
+        "cacheRead": 32739,
+        "cacheWrite": 39383,
+        "total": 72189
+      }
+    },
+    {
+      "question_id": "46a3abf7",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10188939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39431,
+        "total": 72177
+      }
+    },
+    {
+      "question_id": "4adc0475",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1013419,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39204,
+        "total": 71952
+      }
+    },
+    {
+      "question_id": "51a45a95",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014519,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39256,
+        "total": 72002
+      }
+    },
+    {
+      "question_id": "51b23612",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.101945,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39420,
+        "total": 72997
+      }
+    },
+    {
+      "question_id": "51c32626",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1017819,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39388,
+        "total": 72134
+      }
+    },
+    {
+      "question_id": "58470ed2",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1021419,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39532,
+        "total": 72278
+      }
+    },
+    {
+      "question_id": "5a4f22c0",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014119,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39232,
+        "total": 71980
+      }
+    },
+    {
+      "question_id": "60036106",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1016069,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39318,
+        "total": 72064
+      }
+    },
+    {
+      "question_id": "60159905",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1021444,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39533,
+        "total": 72279
+      }
+    },
+    {
+      "question_id": "69fee5aa",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.011858,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 70900,
+        "cacheWrite": 1892,
+        "total": 72799
+      }
+    },
+    {
+      "question_id": "6c49646a",
+      "primary_label": true,
+      "audit_label": false,
+      "audit_raw_response": "No. The response doesn't commit to 3,000 miles. It says the total is either 3,000 or 1,800 miles and declines to pick one. That hedge doesn't contain the correct answer as a definite result.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1025775,
+      "tokens": {
+        "input": 4,
+        "output": 69,
+        "cacheRead": 33570,
+        "cacheWrite": 39409,
+        "total": 73052
+      }
+    },
+    {
+      "question_id": "6e984301",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10205439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39489,
+        "total": 72237
+      }
+    },
+    {
+      "question_id": "7024f17c",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response says nothing was recorded for last week, and that it can't answer the question. It mentions 0.5 hours only as a figure for the prior week. The correct answer is 0.5 hours for last week, so the response doesn't give it as the answer.\n\n**no**",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10262189999999999,
+      "tokens": {
+        "input": 4,
+        "output": 85,
+        "cacheRead": 32739,
+        "cacheWrite": 39396,
+        "total": 72224
+      }
+    },
+    {
+      "question_id": "70b3e69b",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1009094,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39039,
+        "total": 71785
+      }
+    },
+    {
+      "question_id": "7161e7e2",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1021994,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39555,
+        "total": 72301
+      }
+    },
+    {
+      "question_id": "726462e0",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1018144,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39401,
+        "total": 72147
+      }
+    },
+    {
+      "question_id": "73d42213",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014769,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39266,
+        "total": 72012
+      }
+    },
+    {
+      "question_id": "778164c6",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1008675,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 38981,
+        "total": 72560
+      }
+    },
+    {
+      "question_id": "852ce960",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10131689999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39202,
+        "total": 71948
+      }
+    },
+    {
+      "question_id": "8752c811",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.101665,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39308,
+        "total": 72885
+      }
+    },
+    {
+      "question_id": "8979f9ec",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10116439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39141,
+        "total": 71887
+      }
+    },
+    {
+      "question_id": "8aef76bc",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1019825,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39435,
+        "total": 73012
+      }
+    },
+    {
+      "question_id": "92a0aa75",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10128,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39146,
+        "total": 72725
+      }
+    },
+    {
+      "question_id": "9a707b81",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1018144,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39401,
+        "total": 72147
+      }
+    },
+    {
+      "question_id": "9bbe84a2",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.101135,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39088,
+        "total": 72667
+      }
+    },
+    {
+      "question_id": "9ee3ecd6",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1015225,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39251,
+        "total": 72828
+      }
+    },
+    {
+      "question_id": "a06e4cfe",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10124,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39130,
+        "total": 72709
+      }
+    },
+    {
+      "question_id": "a08a253f",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10141439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39233,
+        "total": 71981
+      }
+    },
+    {
+      "question_id": "a1cc6108",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response doesn't commit to 11. It says \"about 10 years old (at most 11)\" and calls that an estimate across a full year, so it never gives 11 as the answer.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1022775,
+      "tokens": {
+        "input": 4,
+        "output": 58,
+        "cacheRead": 33570,
+        "cacheWrite": 39333,
+        "total": 72965
+      }
+    },
+    {
+      "question_id": "a2f3aa27",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1012819,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39188,
+        "total": 71934
+      }
+    },
+    {
+      "question_id": "a96c20ee_abs",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The model gave a specific answer, Harvard University, and did not say the question was unanswerable. Its caveat about thesis versus course project doesn't change that.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1012969,
+      "tokens": {
+        "input": 4,
+        "output": 53,
+        "cacheRead": 32739,
+        "cacheWrite": 38994,
+        "total": 71790
+      }
+    },
+    {
+      "question_id": "aae3761f",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1012425,
+      "tokens": {
+        "input": 4,
+        "output": 4,
+        "cacheRead": 33570,
+        "cacheWrite": 39135,
+        "total": 72713
+      }
+    },
+    {
+      "question_id": "af082822",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response says it can't determine the number of weeks. It only offers a loose bound of \"at least about 2 weeks\", and it describes any specific figure as a guess. It never gives 2 as the answer.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10245,
+      "tokens": {
+        "input": 4,
+        "output": 66,
+        "cacheRead": 33570,
+        "cacheWrite": 39370,
+        "total": 73010
+      }
+    },
+    {
+      "question_id": "b01defab",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1015869,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39302,
+        "total": 72050
+      }
+    },
+    {
+      "question_id": "b46e15ed",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1022269,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39558,
+        "total": 72306
+      }
+    },
+    {
+      "question_id": "b86304ba",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10170939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39351,
+        "total": 72099
+      }
+    },
+    {
+      "question_id": "ba358f49_abs",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1015069,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39270,
+        "total": 72018
+      }
+    },
+    {
+      "question_id": "bc149d6b",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1011069,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39118,
+        "total": 71864
+      }
+    },
+    {
+      "question_id": "bf659f65",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.102115,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39488,
+        "total": 73065
+      }
+    },
+    {
+      "question_id": "c4f10528",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10147,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39222,
+        "total": 72801
+      }
+    },
+    {
+      "question_id": "caf9ead2",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1004419,
+      "tokens": {
+        "input": 4,
+        "output": 4,
+        "cacheRead": 32739,
+        "cacheWrite": 38848,
+        "total": 71595
+      }
+    },
+    {
+      "question_id": "d3ab962e",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10148439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39261,
+        "total": 72009
+      }
+    },
+    {
+      "question_id": "d52b4f67",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1012694,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39175,
+        "total": 71923
+      }
+    },
+    {
+      "question_id": "d596882b",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.012233400000000002,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 70129,
+        "cacheWrite": 2073,
+        "total": 72209
+      }
+    },
+    {
+      "question_id": "d682f1a2",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.101555,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39264,
+        "total": 72841
+      }
+    },
+    {
+      "question_id": "d851d5ba",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1017544,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39377,
+        "total": 72123
+      }
+    },
+    {
+      "question_id": "dd2973ad",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response says the memory has no bedtime recorded for the night before the appointment. It names 2 AM only as the closest match, and it attaches that time to a different date. So it doesn't commit to 2 AM as the answer.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1026575,
+      "tokens": {
+        "input": 4,
+        "output": 73,
+        "cacheRead": 33570,
+        "cacheWrite": 39425,
+        "total": 73072
+      }
+    },
+    {
+      "question_id": "e3fc4d6e",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10110939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39111,
+        "total": 71859
+      }
+    },
+    {
+      "question_id": "e47becba",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10115439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39129,
+        "total": 71877
+      }
+    },
+    {
+      "question_id": "e48988bc",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1025444,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39693,
+        "total": 72439
+      }
+    },
+    {
+      "question_id": "e6041065",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10102939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39079,
+        "total": 71827
+      }
+    },
+    {
+      "question_id": "e982271f",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1007444,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 38965,
+        "total": 71713
+      }
+    },
+    {
+      "question_id": "eaca4986",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1021,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39482,
+        "total": 73059
+      }
+    },
+    {
+      "question_id": "edced276_abs",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1016494,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39327,
+        "total": 72075
+      }
+    },
+    {
+      "question_id": "ef9cf60a",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1013844,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39229,
+        "total": 71975
+      }
+    },
+    {
+      "question_id": "f4f1d8a4",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1012294,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39159,
+        "total": 71907
+      }
+    },
+    {
+      "question_id": "f9e8c073",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10144689999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39246,
+        "total": 71994
+      }
+    },
+    {
+      "question_id": "gpt4_2ba83207",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response names Walmart as the store with the most spending. The correct answer is Thrive Market. It mentions Thrive Market only as an uncertain possibility, so it doesn't contain the correct answer.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1022475,
+      "tokens": {
+        "input": 4,
+        "output": 68,
+        "cacheRead": 33570,
+        "cacheWrite": 39281,
+        "total": 72923
+      }
+    },
+    {
+      "question_id": "gpt4_2f56ae70",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1015125,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39247,
+        "total": 72824
+      }
+    },
+    {
+      "question_id": "gpt4_2f8be40d",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10270439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39757,
+        "total": 72503
+      }
+    },
+    {
+      "question_id": "gpt4_45189cb4",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1019519,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39456,
+        "total": 72202
+      }
+    },
+    {
+      "question_id": "gpt4_468eb063",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10180439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39389,
+        "total": 72137
+      }
+    },
+    {
+      "question_id": "gpt4_483dd43c",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "no",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.0121433,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 70128,
+        "cacheWrite": 2037,
+        "total": 72172
+      }
+    },
+    {
+      "question_id": "gpt4_59149c77",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No. The response doesn't commit to a specific answer. It says it can't give an exact count and estimates \"a week to ten days\" if the MoMA tour happened around January 8. That range could include 7 or 8 days, but it is explicitly hedged and not a definitive answer. It also doesn't establish the MoMA date.",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1032019,
+      "tokens": {
+        "input": 4,
+        "output": 103,
+        "cacheRead": 32739,
+        "cacheWrite": 39556,
+        "total": 72402
+      }
+    },
+    {
+      "question_id": "gpt4_61e13b3c",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1021719,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39536,
+        "total": 72284
+      }
+    },
+    {
+      "question_id": "gpt4_70e84552_abs",
+      "primary_label": false,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1018119,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39392,
+        "total": 72140
+      }
+    },
+    {
+      "question_id": "gpt4_731e37d7",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1022125,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39527,
+        "total": 73104
+      }
+    },
+    {
+      "question_id": "gpt4_7abb270c",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1028644,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39821,
+        "total": 72567
+      }
+    },
+    {
+      "question_id": "gpt4_7ddcf75f",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1014819,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39260,
+        "total": 72008
+      }
+    },
+    {
+      "question_id": "gpt4_7f6b06db",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1030169,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39882,
+        "total": 72628
+      }
+    },
+    {
+      "question_id": "gpt4_93159ced",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1019925,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 33570,
+        "cacheWrite": 39431,
+        "total": 73010
+      }
+    },
+    {
+      "question_id": "gpt4_a56e767c",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10202939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39487,
+        "total": 72233
+      }
+    },
+    {
+      "question_id": "gpt4_ab202e7f",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.0125083,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 70128,
+        "cacheWrite": 2183,
+        "total": 72318
+      }
+    },
+    {
+      "question_id": "gpt4_d31cdae3",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10127939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39179,
+        "total": 71927
+      }
+    },
+    {
+      "question_id": "gpt4_d6585ce8",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10287189999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39824,
+        "total": 72570
+      }
+    },
+    {
+      "question_id": "gpt4_d84a3211",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1017969,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39386,
+        "total": 72134
+      }
+    },
+    {
+      "question_id": "gpt4_e072b769",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10178939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39391,
+        "total": 72137
+      }
+    },
+    {
+      "question_id": "gpt4_e414231e",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10165439999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39337,
+        "total": 72083
+      }
+    },
+    {
+      "question_id": "gpt4_e414231f",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10199939999999999,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39475,
+        "total": 72221
+      }
+    },
+    {
+      "question_id": "gpt4_f420262d",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1019394,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 32739,
+        "cacheWrite": 39451,
+        "total": 72197
+      }
+    },
+    {
+      "question_id": "gpt4_fe651585",
+      "primary_label": false,
+      "audit_label": false,
+      "audit_raw_response": "No",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.1018125,
+      "tokens": {
+        "input": 4,
+        "output": 3,
+        "cacheRead": 33570,
+        "cacheWrite": 39367,
+        "total": 72944
+      }
+    },
+    {
+      "question_id": "gpt4_fe651585_abs",
+      "primary_label": true,
+      "audit_label": true,
+      "audit_raw_response": "Yes",
+      "audit_model": "modelsell/claude-sonnet-5-5",
+      "cost_usd": 0.10131689999999999,
+      "tokens": {
+        "input": 4,
+        "output": 5,
+        "cacheRead": 32739,
+        "cacheWrite": 39194,
+        "total": 71942
+      }
+    }
+  ],
+  "note": "Secondary judge robustness audit (Claude Sonnet 5.5 via modelsell) on all GLM-negative items + fixed-seed positive sample. Primary labels/scores remain GLM-5.4. Claude route has a large gateway prompt prefix (~71k prompt tokens per call)."
+}

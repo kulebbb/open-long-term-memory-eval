@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-long-term-memory · LongMemEval-S 全量评测报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   汇报文档设计系统 · 固定 token —— 不改值，只消费
+   亮色 = 纸面感暖白 + 墨色三级；五组功能色各带 wash 淡底
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+  --ink: #15171C; --ink-soft: #4A505E; --ink-faint: #838B9C;
+  --paper: #FBFAF9; --surface: #FFFFFF;
+  --line: #E4E2DE; --line-soft: #EFEEEB;
+  --blue: #2E63D8; --blue-wash: #EDF2FE;       /* 信息 / 白话块 / 主强调 */
+  --violet: #7343C9; --violet-wash: #F2ECFC;   /* 次分类（与蓝并列的第二类目） */
+  --green: #1B8656; --green-wash: #E8F5EE;     /* 成功 / 通过 / 推荐 */
+  --amber: #A8690C; --amber-wash: #FBF1E0;     /* 警示 / 待办 / 待裁决 */
+  --red: #B03A2E; --red-wash: #FBEAE7;         /* 风险 / 否决 / 失败 */
+  --code-bg: #F4F3F0;
+  --f-display: "Noto Serif SC", "Songti SC", serif;
+  --f-body: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+/* 暗色三态：系统偏好（未显式选亮时）+ 显式 data-theme 切换双向覆盖 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #ECEAE6; --ink-soft: #A8AEBC; --ink-faint: #6E7688;
+    --paper: #101216; --surface: #171A20;
+    --line: #282C35; --line-soft: #21252C;
+    --blue: #7BA3F5; --blue-wash: #17203A;
+    --violet: #B48CF0; --violet-wash: #221836;
+    --green: #4CC08A; --green-wash: #10281E;
+    --amber: #DFA64A; --amber-wash: #2A2013;
+    --red: #E58579; --red-wash: #33201C;
+    --code-bg: #1C2027;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ECEAE6; --ink-soft: #A8AEBC; --ink-faint: #6E7688;
+  --paper: #101216; --surface: #171A20;
+  --line: #282C35; --line-soft: #21252C;
+  --blue: #7BA3F5; --blue-wash: #17203A;
+  --violet: #B48CF0; --violet-wash: #221836;
+  --green: #4CC08A; --green-wash: #10281E;
+  --amber: #DFA64A; --amber-wash: #2A2013;
+  --red: #E58579; --red-wash: #33201C;
+  --code-bg: #1C2027;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-weight: 400;
+  font-size: 15.5px; line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 860px; margin: 0 auto; padding: 64px 28px 110px;
+  display: flex; flex-direction: column; gap: 54px;
+}
+
+/* ── 头部三件套：眉题 → 衬线大标题 → 导语 + 胶囊行 ── */
+.masthead { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 11.5px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint);
+}
+h1 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(30px, 4.8vw, 44px); line-height: 1.28;
+  letter-spacing: -.01em; margin: 0; text-wrap: balance;
+}
+.lede { font-size: 16.5px; color: var(--ink-soft); max-width: 62ch; margin: 0; line-height: 1.8; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 10px; padding-top: 4px; }
+.tag {
+  font-family: var(--f-mono); font-size: 12px; padding: 4px 10px;
+  border-radius: 3px; background: var(--code-bg); color: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+}
+.tag.ok { background: var(--green-wash); color: var(--green); border-color: transparent; }
+.tag.warn { background: var(--amber-wash); color: var(--amber); border-color: transparent; }
+.tag.bad { background: var(--red-wash); color: var(--red); border-color: transparent; }
+
+/* ── 章节：中文序数标题 + 粗黑下边线 ── */
+section { display: flex; flex-direction: column; gap: 20px; }
+h2 {
+  font-family: var(--f-display); font-weight: 700; font-size: 22px;
+  line-height: 1.4; margin: 0; padding-bottom: 11px;
+  border-bottom: 2px solid var(--ink); letter-spacing: -.005em;
+}
+h3 { font-family: var(--f-body); font-weight: 700; font-size: 15.5px; margin: 0; color: var(--ink); }
+p { margin: 0; max-width: 68ch; }
+.dim { color: var(--ink-soft); }
+
+/* ── 卡片与两栏 ── */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+/* ── 白话解释块：专业内容旁必配 ── */
+.plain {
+  background: var(--blue-wash); border-left: 3px solid var(--blue);
+  border-radius: 0 5px 5px 0; padding: 15px 20px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.plain-label {
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--blue); font-weight: 600;
+}
+.plain p { font-size: 14.5px; line-height: 1.8; }
+
+/* ── 图框与媒体：SVG 示意图 / 图片 / 视频 / 音频 ── */
+figure { margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.figbox {
+  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 24px 18px; overflow-x: auto;
+}
+.figbox > svg { display: block; margin: 0 auto; min-width: 560px; }
+figcaption { font-size: 12.5px; color: var(--ink-faint); font-family: var(--f-mono); text-align: center; }
+svg text { font-family: "Noto Sans SC", sans-serif; }
+
+.wrap img { max-width: 100%; height: auto; }
+.mediabox {
+  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px; overflow: hidden;
+}
+.mediabox img, .mediabox video {
+  display: block; width: 100%; height: auto; max-height: 540px;
+  object-fit: contain; border-radius: 4px; background: var(--code-bg);
+}
+.mediabox video { max-height: 560px; }
+.audiobox {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 15px 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.audiobox-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px 14px; flex-wrap: wrap;
+}
+.audiobox-title { font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.audiobox-meta { font-family: var(--f-mono); font-size: 12px; color: var(--ink-faint); }
+.audiobox audio { display: block; width: 100%; height: 40px; }
+
+/* ── 媒体放大入口与灯箱（原生 dialog，JS 激活后生效，无 JS 时平滑降级） ── */
+[data-zoom-ready] .zoomable-img { cursor: zoom-in; }
+[data-zoom-ready] .figbox > svg { cursor: zoom-in; }
+.zoom-pill {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  font-family: var(--f-mono); font-size: 11.5px; line-height: 1.3;
+  cursor: pointer; opacity: .88; transition: opacity .15s, border-color .15s, color .15s;
+}
+.zoom-pill:hover, .zoom-pill:focus-visible { opacity: 1; border-color: var(--blue); color: var(--blue); }
+.zoom-pill svg { width: 13px; height: 13px; min-width: 0; flex-shrink: 0; }
+
+dialog.lb {
+  margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+  width: min(94vw, 1360px); max-width: 94vw; max-height: 92vh;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .38);
+  overflow: hidden;
+}
+dialog.lb[open] { display: flex; flex-direction: column; }
+dialog.lb:modal { overscroll-behavior: contain; }
+dialog.lb::backdrop {
+  background: rgba(12, 14, 18, .78); backdrop-filter: blur(4px);
+  overflow: hidden; overscroll-behavior: contain;
+}
+.lb-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  background: var(--surface); flex-shrink: 0;
+}
+.lb-info {
+  font-family: var(--f-mono); font-size: 12px; color: var(--ink-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.lb-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.lb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 30px; height: 30px; padding: 0 9px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--code-bg); color: var(--ink);
+  font-family: var(--f-mono); font-size: 12px; cursor: pointer;
+}
+.lb-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.lb-btn:disabled { opacity: .35; cursor: not-allowed; }
+.lb-btn[hidden] { display: none; }
+.lb-stage {
+  flex: 1 1 auto; min-height: 240px; max-height: calc(92vh - 96px);
+  overflow: auto; overscroll-behavior: contain; padding: 18px; background: var(--paper);
+  display: grid; place-items: center;
+}
+.lb-stage.is-zoomed { place-items: start center; cursor: grab; }
+.lb-stage.is-dragging { cursor: grabbing; user-select: none; }
+.lb-stage img {
+  display: block; max-width: 100%; max-height: calc(92vh - 136px);
+  width: auto; height: auto; object-fit: contain; border-radius: 4px;
+  cursor: zoom-in;
+}
+.lb-stage.is-zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+.lb-stage svg {
+  display: block; width: min(88vw, 1240px); max-width: 100%;
+  height: auto; max-height: calc(92vh - 136px); cursor: zoom-in;
+}
+.lb-stage.is-zoomed svg { max-width: none; max-height: none; cursor: zoom-out; }
+.lb-stage video {
+  display: block; width: 100%; max-width: 100%; max-height: calc(92vh - 136px);
+  height: auto; border-radius: 4px; background: #000;
+}
+.lb-cap {
+  padding: 9px 16px; border-top: 1px solid var(--line);
+  font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-soft);
+  text-align: center; background: var(--surface); flex-shrink: 0;
+}
+.lb-cap:empty { display: none; }
+
+/* ── 数据表：横滚容器 + 等宽大写表头 ── */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 10px 15px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint); font-weight: 600;
+  background: var(--code-bg); white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+code {
+  font-family: var(--f-mono); font-size: .88em;
+  background: var(--code-bg); padding: 2px 6px; border-radius: 3px; color: var(--ink);
+}
+
+/* ── 结构树：目录层级 + 双列对齐说明 ── */
+.tree {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden;
+}
+.tree-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  padding: 9px 16px; background: var(--code-bg); border-bottom: 1px solid var(--line-soft);
+  font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-faint);
+}
+.tree-legend b { font-weight: 600; margin-right: 3px; }
+.tree-body {
+  display: grid; grid-template-columns: max-content;
+  column-gap: 24px; row-gap: 3px; align-items: baseline;
+  padding: 14px 18px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.75;
+}
+.tree-body:has(.tree-note) { grid-template-columns: max-content minmax(160px, 1fr); }
+.tree-row { display: contents; }
+.tree-path { grid-column: 1; white-space: pre; color: var(--ink); }
+.tree-note { grid-column: 2; font-family: var(--f-body); font-size: 13px; color: var(--ink-soft); }
+.tree .add { color: var(--green); font-weight: 600; }
+.tree .mod { color: var(--amber); font-weight: 600; }
+.tree .del { color: var(--red); font-weight: 600; }
+.tree .keep { color: var(--ink-faint); }
+
+/* ── 状态点（表格/清单行首） ── */
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.dot.g { background: var(--green); }
+.dot.a { background: var(--amber); }
+.dot.r { background: var(--red); }
+
+/* ── 清单与步骤 ── */
+ul.clean { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+ul.clean li { padding-left: 20px; position: relative; max-width: 68ch; }
+ul.clean li::before {
+  content: ""; position: absolute; left: 2px; top: 12px;
+  width: 6px; height: 1.5px; background: var(--ink-faint);
+}
+ol.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; }
+ol.steps li { max-width: 66ch; padding-left: 4px; }
+ol.steps li::marker { font-family: var(--f-mono); font-size: 13px; color: var(--ink-faint); }
+
+/* ── 待办 / 裁决卡 ── */
+.pending {
+  background: var(--amber-wash); border-radius: 6px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pending h3 { color: var(--amber); }
+.verdict { border-radius: 6px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.verdict.good { background: var(--green-wash); }
+.verdict.good h3 { color: var(--green); }
+.verdict.bad { background: var(--red-wash); }
+.verdict.bad h3 { color: var(--red); }
+
+/* ── 大数字统计条 ── */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+  border-radius: 6px; overflow: hidden;
+}
+.stat { background: var(--surface); padding: 18px 16px; display: flex; flex-direction: column; gap: 3px; }
+.stat b {
+  font-family: var(--f-mono); font-size: 25px; font-weight: 600;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.2;
+}
+.stat span { font-size: 12px; color: var(--ink-faint); }
+
+footer {
+  border-top: 1px solid var(--line); padding-top: 20px;
+  font-size: 13px; color: var(--ink-faint); font-family: var(--f-mono);
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+
+<header class="masthead">
+  <div class="eyebrow">Open Long-Term Memory · LongMemEval-S 第三方评测 · 2026-12-16</div>
+  <h1>LongMemEval-S 全量 500 题：87.20% 答对</h1>
+  <p class="lede">用 pi 1.10.0 + Volcengine DeepSeek V4.1 Flash（thinking high）驱动 open-long-term-memory@c6d6e4b，完成 LongMemEval-S cleaned 的 500/500 题评测。判分使用 Volcengine GLM-5.4（替代官方 GPT-4o），本报告同时披露成本、隔离与工具调用审计、第二裁判抽查一致率，以及所有会限制结论的已知问题。</p>
+  <div class="meta-row">
+    <span class="tag ok">500/500 题判分</span>
+    <span class="tag">GLM-5.4 替代裁判 · 非官方榜单口径</span>
+    <span class="tag">实际成本 ¥1129.27</span>
+    <span class="tag">可复现 · 已做泄漏审计</span>
+  </div>
+</header>
+
+<section>
+  <h2>一、结果摘要</h2>
+  <div class="stats">
+    <div class="stat"><b>87.20%</b><span>总准确率（按题）</span></div>
+    <div class="stat"><b>89.07%</b><span>任务平均准确率</span></div>
+    <div class="stat"><b>436/500</b><span>判对题数</span></div>
+    <div class="stat"><b>86.67%</b><span>弃答正确（n=30）</span></div>
+    <div class="stat"><b>¥1129.27</b><span>实际总花费</span></div>
+  </div>
+  <p>总准确率是全部判对题数 ÷ 判分题数；任务平均准确率先计算六种题型各自的正确率，再让每种题型等权平均。总体准确率的 95% Wilson 区间为 <strong>83.99%–89.85%</strong>；弃答题仅 30 道，区间 70.32%–94.69%。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>题型</th><th>题数</th><th>答对</th><th>准确率</th><th>95% Wilson 区间</th></tr></thead>
+      <tbody>
+        <tr><td>单会话 · 用户信息<br><code>single-session-user</code></td><td class="num">70</td><td class="num">68</td><td class="num">97.14%</td><td class="num">90.17%–99.21%</td></tr>
+        <tr><td>单会话 · 偏好<br><code>single-session-preference</code></td><td class="num">30</td><td class="num">30</td><td class="num">100.00%</td><td class="num">88.65%–100.00%</td></tr>
+        <tr><td>单会话 · 助手信息<br><code>single-session-assistant</code></td><td class="num">56</td><td class="num">43</td><td class="num">76.79%</td><td class="num">64.23%–85.90%</td></tr>
+        <tr><td>多会话推理<br><code>multi-session</code></td><td class="num">133</td><td class="num">105</td><td class="num">78.95%</td><td class="num">71.26%–85.01%</td></tr>
+        <tr><td>时间推理<br><code>temporal-reasoning</code></td><td class="num">133</td><td class="num">117</td><td class="num">87.97%</td><td class="num">81.35%–92.46%</td></tr>
+        <tr><td>知识更新<br><code>knowledge-update</code></td><td class="num">78</td><td class="num">73</td><td class="num">93.59%</td><td class="num">85.86%–97.23%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="plain">
+    <div class="plain-label">任务平均准确率 · 为什么和总准确率不是同一个数</div>
+    <p>各题型题数不相等。总准确率把每道题看得一样重；任务平均则先算每个题型自己的正确率，再让六个题型各占六分之一。两个数一起报告是 LongMemEval 的官方习惯，能避免题多的题型把整体平均带偏。</p>
+  </div>
+  <p><strong>这不是官方榜成绩。</strong>裁判是 GLM-5.4，而不是 LongMemEval 官方脚本默认的 GPT-4o；被测系统也不是官方实现。请把本报告当作“基于 LongMemEval-S 数据、采用公开协议的第三方评测”，不能直接与官方榜或 GPT-4o 裁判的论文数字并列。</p>
+</section>
+
+<section>
+  <h2>二、评测协议与固定版本</h2>
+  <p>每道题从干净的记忆仓库开始，写入和回答是两个独立的 pi 进程：回答时没有历史会话，只有记忆库、当前日期和问题。</p>
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 860 245" width="100%" role="img" aria-label="评测流程：题目进入独立记忆沙箱，pi 逐会话写入后重启，只凭记忆回答问题，再由 GLM-5.4 对照标准答案判分。">
+        <defs><marker id="ext-ar" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="currentColor"/></marker></defs>
+        <g style="color:var(--ink-faint)">
+          <rect x="12" y="32" width="185" height="66" rx="4" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="104" y="59" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">LongMemEval-S 题目</text>
+          <text x="104" y="78" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">当前日期 + 约 48 段历史</text>
+          <line x1="198" y1="65" x2="227" y2="65" stroke="currentColor" stroke-width="1.4" marker-end="url(#ext-ar)"/>
+          <rect x="230" y="32" width="185" height="66" rx="4" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="322" y="59" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">独立记忆沙箱</text>
+          <text x="322" y="78" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">清空示例记忆 · 本地 git</text>
+          <line x1="416" y1="65" x2="445" y2="65" stroke="currentColor" stroke-width="1.4" marker-end="url(#ext-ar)"/>
+          <rect x="448" y="32" width="190" height="66" rx="4" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="543" y="59" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">pi 逐会话写入记忆</text>
+          <text x="543" y="78" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">每个历史会话都是新 session</text>
+          <line x1="639" y1="65" x2="668" y2="65" stroke="currentColor" stroke-width="1.4" marker-end="url(#ext-ar)"/>
+          <rect x="672" y="32" width="176" height="66" rx="4" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="760" y="59" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">重启 pi 再回答</text>
+          <text x="760" y="78" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">只给当前日期 + 问题</text>
+          <line x1="760" y1="99" x2="760" y2="142" stroke="currentColor" stroke-width="1.4" marker-end="url(#ext-ar)"/>
+          <rect x="555" y="146" width="292" height="66" rx="4" fill="var(--blue-wash)" stroke="var(--blue)"/>
+          <text x="701" y="173" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">GLM-5.4 裁判 · 官方 yes/no 提示词</text>
+          <text x="701" y="192" text-anchor="middle" font-size="10.5" fill="var(--ink-faint)">对照标准答案，输出对 / 错</text>
+          <text x="20" y="159" font-size="11" fill="var(--ink-soft)">写入输入：会话日期 + user / assistant 原文（不含 has_answer、session id、标准答案）</text>
+          <text x="20" y="179" font-size="11" fill="var(--ink-soft)">回答上下文：记忆文件 + 当前日期 + 问题；没有历史消息</text>
+          <text x="20" y="199" font-size="11" fill="var(--ink-soft)">记忆载体：每题独立的 Markdown 仓库（INDEX.md、moc、profile 等）</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>写入与回答是两个独立 pi 进程；回答时上下文只有记忆库、当前日期和问题。</figcaption>
+  </figure>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>固定项</th><th>本次取值</th></tr></thead>
+      <tbody>
+        <tr><td>被测框架</td><td><code>kulebbb/open-long-term-memory</code> @ <code>c6d6e4b</code>；每题清空示例记忆后使用</td></tr>
+        <tr><td>运行壳与模型</td><td>pi 1.10.0；<code>volcengine/deepseek-v4-1-flash-261017</code>，标准版，thinking <code>high</code></td></tr>
+        <tr><td>基准数据</td><td>LongMemEval-S cleaned，全 500 题；SHA-256 <code>d6f21ea9…c3a442</code>；LongMemEval 代码 <code>9e0b455</code></td></tr>
+        <tr><td>裁判</td><td><code>volcengine/glm-5-4-261123</code>；官方 <code>get_anscheck_prompt</code> 逐字复用；<code>temperature=0</code>、<code>reasoning_effort=none</code>、<code>max_tokens=128</code></td></tr>
+        <tr><td>聚合</td><td>标签规则 <code>'yes' in response.lower()</code>；总/分题型/任务平均/弃答按 <code>print_qa_metrics.py</code> 定义</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>与官方参考实现的差异（必须一并阅读）</h3>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>项目</th><th>本评测</th><th>官方参考 / 影响</th></tr></thead>
+      <tbody>
+        <tr><td>裁判模型</td><td>Volcengine GLM-5.4</td><td>官方脚本默认 GPT-4o；<strong>分数不可与官方榜直接比较</strong></td></tr>
+        <tr><td>裁判参数</td><td><code>reasoning_effort=none</code>、<code>max_tokens=128</code></td><td>官方 <code>max_tokens=10</code>；GLM 即使关思考也消耗几个 reasoning token，10 会返回空 content</td></tr>
+        <tr><td>被测系统</td><td>pi 1.10.0 + open-long-term-memory @ c6d6e4b + DeepSeek V4.1 Flash + 自定义 system prompt</td><td>不是官方内置记忆系统；pi 默认编码助手 prompt 被替换为简短评测 prompt</td></tr>
+        <tr><td>写入</td><td>每个历史会话一个全新 pi session；框架 write skill；本地 git 提交</td><td>评测适配：免人工确认、仅本地、不推送；事实取舍规则未改</td></tr>
+        <tr><td>回答</td><td>全新 pi 进程 / session；只给当前日期与问题；recall skill 渐进读取</td><td>输入不含 haystack、证据标签或标准答案</td></tr>
+        <tr><td>每题隔离</td><td>一题一个从空仓库复制的沙箱</td><td>题与题之间不共享记忆</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>三、可信度检查与限制</h2>
+  <p><strong>工具调用泄漏审计：</strong>回答阶段的模型有 <code>read</code>/<code>bash</code>/<code>edit</code>/<code>write</code> 工具；我们事后扫描全部记录中的工具参数，检查是否访问了沙箱外的路径、读取了数据集/标准答案/凭据、访问网络，或在回答阶段改动了记忆。</p>
+  
+      <p><strong>审计发现问题并已重跑修复：</strong>审计共发现 17 道题在写入阶段有越界工具调用：首轮 16 道（最严重的两类是：一题浏览题状态/日志并试图自行重建记忆；一题读取了别题的记忆文件），复核又发现 <code>gpt4_f420262d</code> 搜索了 <code>/tmp</code>、<code>/var/folders</code> 与 <code>$HOME</code>。这 17 道题的旧记录全部作废（存于 <code>results/invalidated_before_rerun.json</code>），清空沙箱后，在<strong>工具级沙箱拦截扩展</strong>（<code>eval/pi_sandbox_guard.ts</code>）下整题重跑。拦截器在重跑阶段挡下 <strong>46</strong> 次越界调用。最终成绩使用重跑后的记录。</p>
+      <div class="tablebox">
+        <table><thead><tr><th>最终审计项</th><th>结果</th></tr></thead><tbody>
+          <tr><td>扫描事件文件</td><td class="num">24367</td></tr>
+          <tr><td>有效工具调用（未被沙箱拦截的 tool_execution_start）</td><td class="num">256006</td></tr>
+          <tr><td>写入阶段工具调用</td><td class="num">252803</td></tr>
+          <tr><td>回答阶段工具调用</td><td class="num">3203</td></tr>
+          <tr><td>回答阶段 write / edit 调用</td><td class="num">0</td></tr>
+          <tr><td>重跑阶段被沙箱扩展拦下的调用</td><td class="num">46</td></tr>
+          <tr><td><span class="dot g"></span>剩余告警中：数据/答案/其他题访问</td><td class="num">0</td></tr>
+          <tr><td>剩余告警：<code>/tmp</code> 临时草稿</td><td class="num">105（54 道题）</td></tr>
+          <tr><td>剩余告警：<code>/Users/../dev/null</code> 空设备路径</td><td class="num">1</td></tr>
+        </tbody></table>
+      </div>
+      <p>审计对每个 <code>tool_execution_start</code> 的路径与 bash 命令做启发式检查：沙箱外绝对路径、父目录逃逸、数据集/答案/凭据词、外部网络命令、回答阶段的写命令；heredoc 里的记忆正文不当成命令。仍有 <strong>54 道未重跑题曾把草稿写到系统 <code>/tmp</code></strong>（如 <code>/tmp/new_profile.md</code>）——这是真实的隔离缺口，虽然没发现读取其他题/答案的证据，也未观察到撞名改写，但我们没有 rerun 这些题。</p>
+      <p><strong>另有一处数据/服务偏差：</strong><code>001be529</code> 的第 33 段历史（51 段中 1 段，占全量 500 题 23,867 段中的 1 段、即 0.004%（本轮 480 题 22,919 段的 1 段））包含触发火山引擎内容审核的内容，重试仍被拦；它<strong>不是这道题的答案证据会话</strong>，已从该题记忆写入中跳过并记录在 state，题目仍正常回答并判分。</p>
+
+  
+      <p><strong>第二裁判抽查：</strong>对所有被 GLM-5.4 判错（或弃答失败）的题，加上固定随机种子选出的 40 道 GLM 判对题，用 <code>modelsell/claude-sonnet-5-5</code> 按同一官方提示词重判。完成 104/104 道，两者标签一致 <strong>102/104 = 98.08%</strong>。</p>
+      <p>不一致题目：</p><ul class="clean"><li><code>6c49646a</code>：GLM True，Claude False</li><li><code>gpt4_70e84552_abs</code>：GLM False，Claude True</li></ul>
+      <p>这是对标签稳定性的抽查，不替换主口径：主成绩始终只用 GLM-5.4 标签。</p>
+
+  <p><strong>标注疑点：</strong><code>gpt4_fe651585</code> 的官方答案为 Alex，但 haystack 证据（Rachel 的双胞胎 2023 年 3 月将满一岁、Alex 2023 年 1 月领养）更像 Rachel 先成为父母。我们保留官方判分不改分，并将它列为需要 LongMemEval 维护方复核的疑似标签问题。</p>
+  <h3>这份结果不能说明什么</h3>
+  <ul class="clean">
+    <li><strong>不是官方旗舰成绩。</strong>裁判不是 GPT-4o，系统提示词与 agent 流程是本评测自定义的；不能与官方榜或论文的 GPT-4o 数字并列。</li>
+    <li><strong>单次运行、单一模型配置。</strong>没有多随机种子重复，也没有 prompt 或模型消融；同一配置重跑会有波动。</li>
+    <li><strong>隔离是流程级 + 事后审计 + 部分重跑拦截，不是 OS 沙箱。</strong>重跑的题有工具调用拦截，其余题仍是全新会话、独立目录、提示词约束加事后审计；审计是启发式检查，不能证明不存在任何未记录或经 heredoc 代码发生的泄漏。另有 54 道题曾用 /tmp 草稿，未重跑。</li>
+    <li><strong>裁判可信度有限。</strong>GLM-5.4 不是官方裁判；上面的第二裁判抽查只覆盖部分题，且两个裁判都可能有系统偏差。逐题裁判原文保留供复核。</li>
+    <li><strong>答案可能受标签问题影响。</strong>LongMemEval 中存在至少一道标准答案与证据不一致的疑似问题（见“错误案例”）；官方判分不改分会让系统被低估。</li>
+    <li><strong>成本不是账单对账。</strong>按火山引擎官方人民币目录价 × provider 返回 token 用量计算，DeepSeek 按北京时间峰/谷价、GLM 按固定价；旧 Claude 探针/旧裁判按 pi 美元目录 ×7.2。未计缓存存储、折扣或代金券。</li>
+    <li><strong>只测问答准确率。</strong>没有单独测检索召回率、延迟或长期 drift；“记忆文件个数”只作为行为描述，不代表质量。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>四、成本、耗时与记忆规模</h2>
+  <div class="stats">
+    <div class="stat"><b>¥1129.27</b><span>实际总花费（人民币估算）</span></div>
+    <div class="stat"><b>¥2.10</b><span>当前配置每题均值</span></div>
+    <div class="stat"><b>¥1200</b><span>本轮预算上限</span></div>
+    <div class="stat"><b>64,244</b><span>全量记忆 Markdown 文件</span></div>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>花费项（官方人民币目录价估算）</th><th>金额</th></tr></thead>
+      <tbody>
+        <tr><td>当前配置：DeepSeek V4.1 Flash 写入与回答 + GLM-5.4 最终判分（含多次重试）</td><td class="num">¥1047.58</td></tr>
+        <tr><td>其中写入（ingest）</td><td class="num">¥1038.29</td></tr>
+        <tr><td>其中回答（answer）</td><td class="num">¥7.75</td></tr>
+        <tr><td>其中最终 GLM-5.4 判分</td><td class="num">¥1.54</td></tr>
+        <tr><td>旧的 modelsell Claude 裁判（切换前；已沉没；最终标签现已用 GLM 重判）</td><td class="num">¥4.39</td></tr>
+        <tr><td>第二裁判抽查（Claude Sonnet 5.5，104 题，仅用于稳健性验证）</td><td class="num">¥73.60</td></tr>
+        <tr><td>环境探针 / 调试（早期路由、价格与裁判参数验证）</td><td class="num">¥3.70</td></tr>
+        <tr><td><strong>实际总花费</strong></td><td class="num"><strong>¥1129.27</strong></td></tr>
+        <tr><td>预算剩余（上限 − 已花）</td><td class="num">¥70.73</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>按模型汇总</th><th>金额</th></tr></thead>
+      <tbody>
+        <tr><td><code>volcengine/deepseek-v4-1-flash-261017</code></td><td class="num">¥1046.04</td></tr>
+        <tr><td><code>modelsell/claude-sonnet-5-5</code></td><td class="num">¥81.59</td></tr>
+        <tr><td><code>volcengine/glm-5-4-261123</code></td><td class="num">¥1.57</td></tr>
+        <tr><td><code>auto/claude-sonnet-5-5</code></td><td class="num">¥0.07</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>当前配置的每题平均成本为 <strong>¥2.0952</strong>（中位数 ¥1.7465，范围 ¥1.2915–¥6.6038）。全量 500 题共读取约 23,867 个历史会话、生成 64,244 个记忆文件（平均每道题 128.5 个）。时长统计：{"question_elapsed_seconds": {"sum": 906815.0, "mean": 1813.6, "median": 1757.3}, "full_run_timing": {"full_new_questions_start_local": "2026-12-16T00:56:07.506000+08:00", "full_new_questions_end_local": "2026-12-16T11:11:30.709000+08:00", "wall_seconds": 36923.2, "wall_hours": 10.26, "workers": 24, "includes_final_retry_of_001be529": true, "note": "480 new questions plus single retry; excludes earlier 20 pilot and 3 short concurrency-tuning attempts. Wall clocks in Asia/Shanghai."}}</p>
+  <div class="plain">
+    <div class="plain-label">钱主要花在哪 · 为什么不是裁判贵</div>
+    <p>写入占绝大多数：模型要逐段读历史、判断哪些事实值得长期记、写文件、重建索引并提交。裁判按官方提示词只回答 yes/no，GLM-5.4 单次约几厘钱，整轮 500 题裁判费不到十元。真正的成本是“把历史变成可查的记忆”这一步。</p>
+  </div>
+</section>
+
+<section>
+  <h2>五、错误案例</h2>
+  <p>共 64 道按官方标准答案判错；表中列出前 12 道，全部逐题结果见 <code>results/records.jsonl</code>。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>题目 ID</th><th>题型</th><th>问题（截断）</th><th>标准答案</th><th>模型回答（截断）</th></tr></thead>
+      <tbody>
+      <tr><td><code>51a45a95</code></td><td>单会话 · 用户信息</td><td>Where did I redeem a $5 coupon on coffee creamer?</td><td>Target</td><td>**The memory doesn&#x27;t record a specific store or location.** The only record is in `profile/profile-2023-05-29-coupon-and-receipt-organization.md`, which notes: - You re…</td></tr>
+      <tr><td><code>726462e0</code></td><td>单会话 · 用户信息</td><td>What was the discount I got on my first purchase from the new clothing brand?</td><td>10%</td><td>I searched the memory repository (index, journals, projects, profiles, decisions, open loops) and there is **no record of a first purchase from a new clothing brand, an…</td></tr>
+      <tr><td><code>1568498a</code></td><td>单会话 · 助手信息</td><td>I&#x27;m looking back at our previous chess game and I was wondering, what was the move you m…</td><td>28. Kg3</td><td>The memory repo has no record of that game&#x27;s move list. The only chess-related memory is a profile note on how you like games handled: you play Black in standard algebr…</td></tr>
+      <tr><td><code>1903aded</code></td><td>单会话 · 助手信息</td><td>I think we discussed work from home jobs for seniors earlier. Can you remind me what was…</td><td>Transcriptionist.</td><td>I searched the memory repository (index, projects, open loops, decisions, people, profiles) and found **no record of a discussion about work-from-home jobs for seniors*…</td></tr>
+      <tr><td><code>1d4da289</code></td><td>单会话 · 助手信息</td><td>I was thinking about our previous conversation about data privacy and security. You ment…</td><td>I mentioned biometric authentication or one-time passwords (OTP) as examples o…</td><td>**Short answer: the memory doesn&#x27;t record any specific 2FA methods — no authenticator apps, SMS codes, hardware keys, etc. were named.** What memory does contain on thi…</td></tr>
+      <tr><td><code>41275add</code></td><td>单会话 · 助手信息</td><td>I wanted to follow up on our previous conversation about YouTube videos for workplace po…</td><td>The video is &#x27;How to Sit Properly at a Desk to Avoid Back Pain&#x27; and the link i…</td><td>The Mayo Clinic video I recommended was **&quot;How to Sit Properly at a Desk to Avoid Back Pain&quot;** — a short Mayo Clinic YouTube video on desk sitting form and avoiding bac…</td></tr>
+      <tr><td><code>51b23612</code></td><td>单会话 · 助手信息</td><td>I was going through our previous conversation about political propaganda and humor, and …</td><td>Nu, pogodi!</td><td>I checked the memory repository (INDEX → the only relevant record is `profile/user-enjoys-political-humor-and-satire.md`) and searched for &quot;Soviet&quot;, &quot;cartoon&quot;, &quot;propaga…</td></tr>
+      <tr><td><code>58470ed2</code></td><td>单会话 · 助手信息</td><td>I was going through our previous conversation about The Library of Babel, and I wanted t…</td><td>According to Borges, &#x27;The Library is a sphere whose exact center is any one of…</td><td>I checked the repository — the only record touching this is `profile/profile-borges-library-of-babel-essay.md` (from 2023-05-28), and it does **not** record any stateme…</td></tr>
+      <tr><td><code>70b3e69b</code></td><td>单会话 · 助手信息</td><td>I was going through our previous conversation about the impact of the political climate …</td><td>Manolo García</td><td>I searched the memory repository (index, projects, people, open loops, profile, journal) and there&#x27;s no record of a conversation about Catalonia — nothing about its pol…</td></tr>
+      <tr><td><code>7161e7e2</code></td><td>单会话 · 助手信息</td><td>I&#x27;m checking our previous chat about the shift rotation sheet for GM social media agents…</td><td>Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.</td><td>**Memory doesn&#x27;t contain a filled-in day-by-day sheet, so I can&#x27;t tell you what Admon&#x27;s Sunday assignment actually was.** The only two records that exist on this topic …</td></tr>
+      <tr><td><code>8752c811</code></td><td>单会话 · 助手信息</td><td>I remember you provided a list of 100 prompt parameters that I can specify to influence …</td><td>The 27th parameter was &#x27;Sound effects (e.g., ambient, diegetic, non-diegetic, …</td><td>I searched the memory repository (index, standing rules, all profile/decision/project records, and full-text greps for &quot;parameter&quot;, &quot;prompt&quot;, &quot;hundred&quot;, and numbered-li…</td></tr>
+      <tr><td><code>8aef76bc</code></td><td>单会话 · 助手信息</td><td>I&#x27;m going back to our previous conversation about DIY home decor projects using recycled…</td><td>Mod Podge or another sealant</td><td>I checked the memory repo (index → the DIY/decor records) and I don&#x27;t have that recommendation on file. What memory actually contains about the recycled-material decor …</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>详细回答与裁判原文见逐题记录 <code>results/records.jsonl</code>。错误原因并未逐题人工标注；除上述疑似标签问题外，不应仅凭这里的前 12 条推断系统性失败模式。</p>
+</section>
+
+<section>
+  <h2>六、复现与资料</h2>
+  <p>代码、固定版本、逐题答案与裁判原文、官方人民币账本、每题记忆库快照、审计 JSON 都在公开 GitHub 仓 <code>kulebbb/open-long-term-memory-eval</code>；本轮最终提交及其文件哈希见 <code>results/manifest.json</code>。数据源为 Hugging Face 的 <code>xiaowu0162/longmemeval-cleaned</code>，本地 <code>longmemeval_s_cleaned.json</code> 经 SHA-256 固定。复现命令：<code>sh scripts/fetch_data.sh &amp;&amp; python3 -m unittest discover -s tests -v &amp;&amp; python3 run_eval.py init</code>，然后 <code>python3 run_eval.py run --split full --workers 24 --keep-going</code>。</p>
+  <p>核心产物：<code>results/summary.json</code>（官方定义聚合）、<code>results/records.jsonl</code>（500 题逐题回答/标签）、<code>results/analysis.json</code>（含成本与错误列表）、<code>results/memories/</code>（记忆快照）、<code>results/audit.json</code>（工具调用审计）、<code>prompts/</code>（system prompts）。</p>
+  <p><strong>评审结论边界：</strong>本报告是第三方、非官方裁判口径的可复现评测，展示的是“pi + open-long-term-memory + DeepSeek V4.1 Flash（标准版、thinking high）+ 上述评测适配”的结果，不是对框架单独效果的因果归因，也不是 LongMemEval 官方榜单的正式成绩。</p>
+</section>
+
+<footer>第三方评测 · Data: LongMemEval-S cleaned (500) · judge: GLM-5.4 (not official GPT-4o) · 2026-12-16</footer>
+
+
+</div>
+
+<!-- 媒体放大预览与音视频互斥播放（零依赖，无 JS 环境平滑降级，请保留） -->
+<script>
+(() => {
+  if (document.documentElement.dataset.zoomReady) return;
+  const wrap = document.querySelector('.wrap');
+  if (!wrap) return;
+
+  const EXPAND_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/></svg>';
+
+  // 1. 音视频互斥播放：任一媒体开始播放时暂停其他正在播放的音视频
+  const pauseOthers = (active) => {
+    document.querySelectorAll('audio, video').forEach((m) => {
+      if (m !== active && !m.paused) m.pause();
+    });
+  };
+  document.addEventListener('play', (e) => {
+    if (e.target instanceof HTMLMediaElement) pauseOthers(e.target);
+  }, true);
+
+  if (typeof HTMLDialogElement === 'undefined') return;
+
+  // 2. 构建原生 <dialog> 灯箱（closedby="any" + Safari 降级）
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lb';
+  dlg.setAttribute('closedby', 'any');
+  dlg.setAttribute('aria-label', '媒体放大预览');
+  dlg.innerHTML = [
+    '<div class="lb-bar">',
+    '  <span class="lb-info"></span>',
+    '  <div class="lb-actions">',
+    '    <button type="button" class="lb-btn" data-act="prev" aria-label="上一项">←</button>',
+    '    <button type="button" class="lb-btn" data-act="next" aria-label="下一项">→</button>',
+    '    <button type="button" class="lb-btn" data-act="out" aria-label="缩小">−</button>',
+    '    <button type="button" class="lb-btn" data-act="reset" aria-label="切换缩放">适应</button>',
+    '    <button type="button" class="lb-btn" data-act="in" aria-label="放大">+</button>',
+    '    <button type="button" class="lb-btn" data-act="close" aria-label="关闭预览">关闭</button>',
+    '  </div>',
+    '</div>',
+    '<div class="lb-stage"></div>',
+    '<div class="lb-cap"></div>',
+  ].join('');
+  document.body.appendChild(dlg);
+
+  const infoEl = dlg.querySelector('.lb-info');
+  const stageEl = dlg.querySelector('.lb-stage');
+  const capEl = dlg.querySelector('.lb-cap');
+  const btnPrev = dlg.querySelector('[data-act="prev"]');
+  const btnNext = dlg.querySelector('[data-act="next"]');
+  const btnOut = dlg.querySelector('[data-act="out"]');
+  const btnReset = dlg.querySelector('[data-act="reset"]');
+  const btnIn = dlg.querySelector('[data-act="in"]');
+  const btnClose = dlg.querySelector('[data-act="close"]');
+
+  // Safari 等不支持 closedby="any" 的浏览器降级为点背景关闭
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let downOutside = false;
+    dlg.addEventListener('pointerdown', (e) => { downOutside = outside(e); });
+    dlg.addEventListener('pointerup', (e) => {
+      const shouldClose = downOutside && outside(e);
+      downOutside = false;
+      if (shouldClose) dlg.close();
+    });
+    dlg.addEventListener('pointercancel', () => { downOutside = false; });
+  }
+
+  const getCaption = (el) => {
+    const fig = el.closest('figure');
+    const fc = fig ? fig.querySelector('figcaption') : null;
+    if (fc && fc.textContent.trim()) return fc.textContent.trim();
+    return el.getAttribute('alt') || el.getAttribute('aria-label') || '';
+  };
+
+  // 为克隆的 SVG 重写内部 id 引用，防止与正文 SVG 冲突
+  const cloneSvgSafe = (svg) => {
+    const clone = svg.cloneNode(true);
+    const prefix = 'lb' + Math.random().toString(36).slice(2, 7) + '_';
+    const ids = new Map();
+    const allWithId = [clone, ...clone.querySelectorAll('[id]')];
+    allWithId.forEach((n) => {
+      const oldId = n.getAttribute('id');
+      if (!oldId) return;
+      const nextId = prefix + oldId;
+      ids.set(oldId, nextId);
+      n.setAttribute('id', nextId);
+    });
+    if (ids.size) {
+      const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+      const rewrite = (val) => val.replace(urlRe, (m, q, id) => ids.has(id) ? `url(${q}#${ids.get(id)}${q})` : m);
+      [clone, ...clone.querySelectorAll('*')].forEach((n) => {
+        for (const attr of [...n.attributes]) {
+          if (urlRe.test(attr.value)) {
+            urlRe.lastIndex = 0;
+            const nextVal = rewrite(attr.value);
+            if (attr.namespaceURI) n.setAttributeNS(attr.namespaceURI, attr.name, nextVal);
+            else n.setAttribute(attr.name, nextVal);
+          }
+          if ((attr.name === 'href' || attr.name === 'xlink:href') && attr.value.startsWith('#')) {
+            const ref = attr.value.slice(1);
+            if (ids.has(ref)) {
+              if (attr.namespaceURI) n.setAttributeNS(attr.namespaceURI, attr.name, '#' + ids.get(ref));
+              else n.setAttribute(attr.name, '#' + ids.get(ref));
+            }
+          }
+        }
+      });
+    }
+    if (!clone.getAttribute('viewBox')) {
+      const rect = svg.getBoundingClientRect();
+      const w = parseFloat(svg.getAttribute('width')) || rect.width || 680;
+      const h = parseFloat(svg.getAttribute('height')) || rect.height || 300;
+      clone.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    }
+    clone.removeAttribute('style');
+    return clone;
+  };
+
+  const items = [];
+  let mode = 'gallery'; // 'gallery' | 'video'
+  let curIdx = 0;
+  let scale = 0; // 0 = 适应窗口；>0 为相对自然宽度的缩放倍率（1 = 100%）
+  let baseWidth = 0;
+  let activeVideo = null;
+  let videoAnchor = null;
+
+  const setControlsVisible = (isGallery) => {
+    const multi = isGallery && items.length > 1;
+    btnPrev.hidden = !multi;
+    btnNext.hidden = !multi;
+    btnOut.hidden = !isGallery;
+    btnReset.hidden = !isGallery;
+    btnIn.hidden = !isGallery;
+  };
+
+  const applyScale = () => {
+    const media = stageEl.firstElementChild;
+    if (!media || mode !== 'gallery') return;
+    if (scale === 0) {
+      stageEl.classList.remove('is-zoomed');
+      media.style.width = '';
+      media.style.height = '';
+      btnReset.textContent = '适应';
+    } else {
+      stageEl.classList.add('is-zoomed');
+      const w = Math.max(240, Math.round(baseWidth * scale));
+      media.style.width = w + 'px';
+      media.style.height = 'auto';
+      btnReset.textContent = Math.round(scale * 100) + '%';
+    }
+    btnOut.disabled = scale === 0;
+    btnIn.disabled = scale >= 3;
+  };
+
+  const nextZoomScale = () => {
+    const media = stageEl.firstElementChild;
+    const item = items[curIdx];
+    // SVG 在适应模式下可能已被拉宽超过 viewBox 宽度，以当前渲染宽度和 viewBox 的较大值作放大基准
+    if (item && item.type === 'svg' && media) {
+      const renderedW = Math.round(media.getBoundingClientRect().width);
+      if (renderedW > baseWidth) baseWidth = renderedW;
+      return 1.5;
+    }
+    const avail = Math.max(320, stageEl.clientWidth - 40);
+    return baseWidth > avail ? 1 : 1.5;
+  };
+
+  const renderGallery = (idx) => {
+    restoreVideo();
+    mode = 'gallery';
+    curIdx = (idx + items.length) % items.length;
+    scale = 0;
+    const item = items[curIdx];
+    stageEl.innerHTML = '';
+    stageEl.classList.remove('is-zoomed');
+    stageEl.scrollTo(0, 0);
+
+    if (item.type === 'img') {
+      const img = document.createElement('img');
+      img.src = item.el.currentSrc || item.el.src;
+      img.alt = item.el.alt || '';
+      img.draggable = false;
+      img.addEventListener('click', () => {
+        if (didDrag) return;
+        scale = scale === 0 ? nextZoomScale() : 0;
+        applyScale();
+      });
+      stageEl.appendChild(img);
+      baseWidth = item.el.naturalWidth || img.naturalWidth || 960;
+      img.addEventListener('load', () => {
+        if (img.naturalWidth) baseWidth = img.naturalWidth;
+      }, { once: true });
+    } else {
+      const svg = cloneSvgSafe(item.el);
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      baseWidth = (vb && vb.width) || parseFloat(item.el.getAttribute('width')) || 720;
+      svg.addEventListener('click', () => {
+        if (didDrag) return;
+        scale = scale === 0 ? nextZoomScale() : 0;
+        applyScale();
+      });
+      stageEl.appendChild(svg);
+    }
+
+    const label = item.type === 'svg' ? '示意图' : '图片';
+    infoEl.textContent = items.length > 1 ? `${label} ${curIdx + 1} / ${items.length}` : `${label}预览`;
+    capEl.textContent = getCaption(item.el);
+    setControlsVisible(true);
+    applyScale();
+  };
+
+  const openGallery = (idx) => {
+    renderGallery(idx);
+    if (!dlg.open) dlg.showModal();
+  };
+
+  const restoreVideo = () => {
+    if (!activeVideo || !videoAnchor) return;
+    activeVideo.pause();
+    if (videoAnchor.parentNode) {
+      videoAnchor.parentNode.insertBefore(activeVideo, videoAnchor);
+      videoAnchor.remove();
+    }
+    activeVideo = null;
+    videoAnchor = null;
+  };
+
+  const openVideo = (video) => {
+    restoreVideo();
+    mode = 'video';
+    pauseOthers(video);
+    const caption = getCaption(video);
+    const wasPlaying = !video.paused;
+    videoAnchor = document.createComment('lb-video-anchor');
+    video.parentNode.insertBefore(videoAnchor, video);
+    stageEl.innerHTML = '';
+    stageEl.classList.remove('is-zoomed');
+    stageEl.appendChild(video);
+    activeVideo = video;
+    infoEl.textContent = '视频放大播放';
+    capEl.textContent = caption;
+    setControlsVisible(false);
+    if (!dlg.open) dlg.showModal();
+    video.focus();
+    if (wasPlaying) video.play().catch(() => {});
+  };
+
+  // 缩放后支持桌面鼠标拖拽平移查看长图细节（触摸屏保留原生惯性滚动）
+  let dragging = false;
+  let didDrag = false;
+  let startX = 0, startY = 0, sl = 0, st = 0;
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    stageEl.classList.remove('is-dragging');
+    setTimeout(() => { didDrag = false; }, 0);
+  };
+  stageEl.addEventListener('pointerdown', (e) => {
+    if (!stageEl.classList.contains('is-zoomed') || e.button !== 0 || e.pointerType === 'touch') return;
+    if (e.target === stageEl && (e.offsetX >= stageEl.clientWidth || e.offsetY >= stageEl.clientHeight)) return;
+    dragging = true;
+    didDrag = false;
+    startX = e.clientX; startY = e.clientY;
+    sl = stageEl.scrollLeft; st = stageEl.scrollTop;
+    stageEl.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+    stageEl.scrollLeft = sl - dx;
+    stageEl.scrollTop = st - dy;
+  });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  btnPrev.addEventListener('click', () => renderGallery(curIdx - 1));
+  btnNext.addEventListener('click', () => renderGallery(curIdx + 1));
+  btnIn.addEventListener('click', () => {
+    scale = scale === 0 ? nextZoomScale() : Math.min(3, +(scale + 0.5).toFixed(2));
+    applyScale();
+  });
+  btnOut.addEventListener('click', () => {
+    if (scale <= 0.5) scale = 0;
+    else scale = Math.max(0.5, +(scale - 0.5).toFixed(2));
+    applyScale();
+  });
+  btnReset.addEventListener('click', () => {
+    scale = scale === 0 ? nextZoomScale() : 0;
+    applyScale();
+  });
+  btnClose.addEventListener('click', () => dlg.close());
+
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open || mode !== 'gallery' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowLeft' && items.length > 1) { e.preventDefault(); renderGallery(curIdx - 1); }
+    else if (e.key === 'ArrowRight' && items.length > 1) { e.preventDefault(); renderGallery(curIdx + 1); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); btnIn.click(); }
+    else if (e.key === '-') { e.preventDefault(); btnOut.click(); }
+    else if (e.key === '0') { e.preventDefault(); scale = 0; applyScale(); }
+  });
+
+  dlg.addEventListener('close', () => {
+    dragging = false;
+    didDrag = false;
+    stageEl.classList.remove('is-dragging');
+    restoreVideo();
+    stageEl.innerHTML = '';
+  });
+
+  const addPill = (host, label, onClick) => {
+    if (!host || host.querySelector(':scope > .zoom-pill')) return;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'zoom-pill';
+    btn.innerHTML = EXPAND_SVG + '<span>' + label + '</span>';
+    btn.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+    host.appendChild(btn);
+  };
+
+  // 3. 自动挂载正文图片、SVG 示意图与视频放大入口
+  wrap.querySelectorAll('img:not([data-no-zoom])').forEach((img) => {
+    const idx = items.push({ type: 'img', el: img }) - 1;
+    img.classList.add('zoomable-img');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + '，' : '') + '点击放大预览');
+    img.addEventListener('click', () => openGallery(idx));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGallery(idx); }
+    });
+    const host = img.closest('.mediabox');
+    if (host) addPill(host, '放大', () => openGallery(idx));
+  });
+
+  wrap.querySelectorAll('.figbox > svg:not([data-no-zoom])').forEach((svg) => {
+    const idx = items.push({ type: 'svg', el: svg }) - 1;
+    svg.addEventListener('click', () => openGallery(idx));
+    addPill(svg.parentElement, '放大', () => openGallery(idx));
+  });
+
+  wrap.querySelectorAll('video:not([data-no-zoom])').forEach((video) => {
+    const host = video.closest('.mediabox') || video.parentElement;
+    addPill(host, '放大播放', () => openVideo(video));
+  });
+
+  document.documentElement.setAttribute('data-zoom-ready', '1');
+})();
+</script>
+</body>
+</html>

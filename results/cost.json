@@ -1,0 +1,69 @@
+{
+  "budget_cny": 1200.0,
+  "stop_reserve_cny": 20.0,
+  "stop_threshold_cny": 1180.0,
+  "total_cost_cny": 1129.2724,
+  "total_cost_usd_catalog": 142.846728,
+  "eval_cost_cny_excluding_setup_probes": 1125.5724,
+  "remaining_under_limit_cny": 70.7276,
+  "remaining_to_stop_threshold_cny": 50.7276,
+  "calls": 25987,
+  "by_stage": {
+    "setup_probe": {
+      "calls": 16,
+      "cost_cny": 3.7,
+      "cost_usd_catalog": 0.514187
+    },
+    "smoke:ingest": {
+      "calls": 282,
+      "cost_cny": 10.1361,
+      "cost_usd_catalog": 1.517416
+    },
+    "smoke:answer": {
+      "calls": 6,
+      "cost_cny": 0.0664,
+      "cost_usd_catalog": 0.009944
+    },
+    "smoke:judge": {
+      "calls": 14,
+      "cost_cny": 4.401,
+      "cost_usd_catalog": 0.611405
+    },
+    "pilot:ingest": {
+      "calls": 666,
+      "cost_cny": 23.2792,
+      "cost_usd_catalog": 3.484989
+    },
+    "pilot:answer": {
+      "calls": 14,
+      "cost_cny": 0.1766,
+      "cost_usd_catalog": 0.026438
+    },
+    "pilot:judge": {
+      "calls": 14,
+      "cost_cny": 0.0357,
+      "cost_usd_catalog": 0.00534
+    },
+    "full:ingest": {
+      "calls": 23877,
+      "cost_cny": 1004.8702,
+      "cost_usd_catalog": 125.271217
+    },
+    "full:answer": {
+      "calls": 497,
+      "cost_cny": 7.5119,
+      "cost_usd_catalog": 0.959665
+    },
+    "full:judge": {
+      "calls": 497,
+      "cost_cny": 1.4913,
+      "cost_usd_catalog": 0.22333
+    },
+    "judge_audit:claude": {
+      "calls": 104,
+      "cost_cny": 73.6041,
+      "cost_usd_catalog": 10.222797
+    }
+  },
+  "cost_basis": "Volcengine Ark official CNY list prices × provider-reported tokens (DeepSeek V4.1 Flash peak/off-peak by Beijing completion time; GLM-5.4 flat); legacy modelsell Claude uses pi USD catalog cost × 7.2. Not a Volcengine invoice; cache storage/storage fees and discounts are not included."
+}

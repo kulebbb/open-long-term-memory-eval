@@ -1,0 +1,9 @@
+data/
+work/
+runs/
+*.log
+__pycache__/
+.venv/
+.env
+
+.DS_Store

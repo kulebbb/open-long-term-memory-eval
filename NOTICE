@@ -1,0 +1,23 @@
+open-long-term-memory-eval
+Copyright 2026 kulebbb
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software and data from:
+
+1. open-long-term-memory
+   https://github.com/kulebbb/open-long-term-memory
+   Copyright 2026 Open Long-Term Memory contributors
+   Licensed under the Apache License, Version 2.0.
+   The current submodule pin is 9257f57 (Apache-2.0). The evaluation was
+   performed at commit c6d6e4b, which was licensed under the MIT License;
+   the corresponding memory snapshots retain that MIT license and notice.
+
+2. LongMemEval
+   https://github.com/xiaowu0162/LongMemEval
+   Copyright 2024 Di Wu
+   Licensed under the MIT License.
+
+3. LongMemEval-cleaned dataset
+   https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned
+   Licensed under the MIT License.

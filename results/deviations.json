@@ -1,0 +1,48 @@
+{
+  "deviations": [
+    {
+      "type": "content_filter_skipped_session",
+      "question_id": "001be529",
+      "session_index": 33,
+      "session_id": "sharegpt_PKXxlMF_0",
+      "session_date": "2023/05/26 (Fri) 16:01",
+      "attempts": 2,
+      "error": "Provider finish_reason: content_filter",
+      "is_evidence_session": false,
+      "evidence_session_ids": [
+        "answer_530960c1"
+      ],
+      "scope": "1 of 23,867 haystack sessions in the full 500-question set (0.004%); for the 480 new questions it is 1 of 22,919 (the 20-question pilot contributed 948 sessions). Question still answered and scored after remaining 50 sessions."
+    },
+    {
+      "type": "rerun_after_audit_finding",
+      "count": 17,
+      "question_ids": [
+        "19b5f2b3",
+        "1c0ddc50",
+        "1da05512",
+        "4baee567",
+        "7a87bd0c",
+        "8979f9ec",
+        "91b15a6e",
+        "ad7109d1",
+        "b6019101",
+        "e48988bc",
+        "eac54add",
+        "faba32e5",
+        "gpt4_21adecb5",
+        "gpt4_468eb063",
+        "gpt4_68e94287",
+        "gpt4_7a0daae1",
+        "gpt4_f420262d"
+      ],
+      "reason": "out-of-sandbox or probing tool calls during ingest found by audit on full run; old records archived in results/invalidated_before_rerun.json",
+      "remediation": "clear sandbox and rerun whole question under eval/pi_sandbox_guard.ts; guard blocked 46 calls during reruns"
+    },
+    {
+      "type": "audit_residual_soft",
+      "detail": "Final audit leaves 106 heuristic warnings: 105 /tmp scratch paths across 54 questions (including one write path and rm -rf /tmp/x), 1 /Users/../dev/null path. No dataset/gold/other-question reads; answer-phase has 0 write/edit/out-of-sandbox calls. These 54 /tmp questions were not rerun."
+    }
+  ],
+  "final_result_used": "final after reruns: 436/500 = 87.2%, task average 89.07%; final audit guard_blocked_calls=46, warnings=106"
+}

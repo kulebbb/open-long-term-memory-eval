@@ -1,0 +1,897 @@
+{
+ "event_files_scanned": 24367,
+ "tool_call_records": 256006,
+ "phase_tool_calls": {
+  "answer": {
+   "total": 3203
+  },
+  "ingest": {
+   "total": 252803
+  }
+ },
+ "phase_tool_names": {
+  "answer": {
+   "bash": 2240,
+   "read": 963
+  },
+  "ingest": {
+   "bash": 162783,
+   "read": 23473,
+   "write": 61840,
+   "edit": 4707
+  }
+ },
+ "guard_blocked_calls_by_qid": {
+  "19b5f2b3": 2,
+  "1c0ddc50": 4,
+  "4baee567": 6,
+  "7a87bd0c": 1,
+  "8979f9ec": 2,
+  "91b15a6e": 1,
+  "ad7109d1": 1,
+  "b6019101": 7,
+  "e48988bc": 2,
+  "eac54add": 4,
+  "faba32e5": 3,
+  "gpt4_21adecb5": 4,
+  "gpt4_7a0daae1": 2,
+  "gpt4_f420262d": 7
+ },
+ "guard_blocked_calls": 46,
+ "violation_count": 106,
+ "violation_categories": {
+  "tmp_scratch": 105,
+  "dev_null_path": 1
+ },
+ "violations": [
+  {
+   "question_id": "07b6f563",
+   "phase": "ingest",
+   "file": "questions/07b6f563/events/ingest_019.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"mkdir -p /tmp/x; cat > profile/profile-user-marvel-mcu-disney-plus-fan.md <<'EOF'\\n---\\nid: profile-user-marvel-mcu-disney-plus-fan\\ntype: profile\\nstatus: active\\ncreated: 2023-05-24\\nupdated: 2023-05-24\\nauthor: pi\\ntags: [streaming, marvel, mcu, disney-plus, entertainment, watchlist]\\nprojects: []\\npeople: []\\nlinks: [profile-user-prefers-tv-shows-over-movies, open-loop-watch-marvel-disney-plus-shows]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"Which streamin"
+  },
+  {
+   "question_id": "08f4fc43",
+   "phase": "ingest",
+   "file": "questions/08f4fc43/events/ingest_020.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/check.sh",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/08f4fc43/memory\\\" && sh scripts/memory-sync.sh 2>&1 | tail -20; ls inbox 2>/dev/null; cat > /tmp/check.sh </dev/null; true\"}"
+  },
+  {
+   "question_id": "0a995998",
+   "phase": "ingest",
+   "file": "questions/0a995998/events/ingest_033.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/new_profile.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/0a995998/memory; cat > /tmp/new_profile.md <<'EOF'\\n---\\nid: profile-low-waste-grocery-habits\\ntype: profile\\nstatus: active\\ncreated: 2023-02-15\\nupdated: 2023-02-15\\nauthor: pi-agent\\ntags: [sustainability, waste-reduction, plastic-pollution, marine-environment, grocery-shopping, reusable-items, recycling]\\nprojects: []\\npeople: []\\nlinks: [project-ecommerce-sustainable-store]\\ncontradicts: []\\nsup"
+  },
+  {
+   "question_id": "0a995998",
+   "phase": "ingest",
+   "file": "questions/0a995998/events/ingest_033.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/new_profile.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/0a995998/memory; cat > /tmp/new_profile.md <<'EOF'\\n---\\nid: profile-low-waste-grocery-habits\\ntype: profile\\nstatus: active\\ncreated: 2023-02-15\\nupdated: 2023-02-15\\nauthor: pi-agent\\ntags: [sustainability, waste-reduction, plastic-pollution, marine-environment, grocery-shopping, reusable-items, recycling]\\nprojects: []\\npeople: []\\nlinks: [project-ecommerce-sustainable-store]\\ncontradicts: []\\nsup"
+  },
+  {
+   "question_id": "16c90bf4",
+   "phase": "ingest",
+   "file": "questions/16c90bf4/events/ingest_053.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/readgenres.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/16c90bf4/memory\\\" && cat > /tmp/readgenres.py <<'EOF'\\nEOF\\ntrue\"}"
+  },
+  {
+   "question_id": "19b5f2b3_abs",
+   "phase": "ingest",
+   "file": "questions/19b5f2b3_abs/events/ingest_035.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit_houseplants.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/19b5f2b3_abs/memory\\\" && cat > /tmp/edit_houseplants.py <<'EOF'\\nimport re, pathlib\\np = pathlib.Path(\\\"projects/houseplants/project-houseplants.md\\\")\\ns = p.read_text()\\ns = s.replace(\\\"updated: 2023-05-26\\\", \\\"updated: 2023-05-27\\\")\\ns = s.replace(\\n  \\\"links: [profile-houseplant-hobby, journal-2023-05-26-houseplant-care-fertilizing-humidity-propagation, open-loop-succulent-leaf-cutting-potting, op"
+  },
+  {
+   "question_id": "19b5f2b3_abs",
+   "phase": "ingest",
+   "file": "questions/19b5f2b3_abs/events/ingest_035.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit_houseplants.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/19b5f2b3_abs/memory\\\" && cat > /tmp/edit_houseplants.py <<'EOF'\\nimport re, pathlib\\np = pathlib.Path(\\\"projects/houseplants/project-houseplants.md\\\")\\ns = p.read_text()\\ns = s.replace(\\\"updated: 2023-05-26\\\", \\\"updated: 2023-05-27\\\")\\ns = s.replace(\\n  \\\"links: [profile-houseplant-hobby, journal-2023-05-26-houseplant-care-fertilizing-humidity-propagation, open-loop-succulent-leaf-cutting-potting, op"
+  },
+  {
+   "question_id": "1a8a66a6",
+   "phase": "ingest",
+   "file": "questions/1a8a66a6/events/ingest_011.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/pub.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/1a8a66a6/memory; cat > /tmp/pub.md <<'EOF'\\n---\\nid: profile-publication-subscriptions\\ntype: profile\\nstatus: active\\ncreated: 2023-04-01\\nupdated: 2023-04-01\\nauthor: pi\\ntags: [reading, magazines, subscriptions, media, home-decor, national-geographic]\\nprojects: []\\npeople: []\\nlinks: [project-living-room-redesign, profile-eco-friendly-living]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nreca"
+  },
+  {
+   "question_id": "1a8a66a6",
+   "phase": "ingest",
+   "file": "questions/1a8a66a6/events/ingest_011.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/pub.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/1a8a66a6/memory; cat > /tmp/pub.md <<'EOF'\\n---\\nid: profile-publication-subscriptions\\ntype: profile\\nstatus: active\\ncreated: 2023-04-01\\nupdated: 2023-04-01\\nauthor: pi\\ntags: [reading, magazines, subscriptions, media, home-decor, national-geographic]\\nprojects: []\\npeople: []\\nlinks: [project-living-room-redesign, profile-eco-friendly-living]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nreca"
+  },
+  {
+   "question_id": "1faac195",
+   "phase": "ingest",
+   "file": "questions/1faac195/events/ingest_026.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && python3 - <<'EOF'\\na1=\\\"\\\"\\\"0. , 0. , 0. , 0. , 0.00884956, 0.00884956, 0.01769912, 0.01769912, 0.02654867, 0.03539823\\\"\\\"\\\"\\nEOF\\necho skip\"}"
+  },
+  {
+   "question_id": "2133c1b5",
+   "phase": "ingest",
+   "file": "questions/2133c1b5/events/ingest_004.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && python3 - <<'EOF'\\nerr=\\\"\\\"\\\"1/01/2020 0\\n8/01/2020 0\\\"\\\"\\\"\\n# skip; just parse the session text? Not available as file. Do manual key stats.\\nEOF\\necho ok\"}"
+  },
+  {
+   "question_id": "2133c1b5",
+   "phase": "ingest",
+   "file": "questions/2133c1b5/events/ingest_009.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/p1.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/2133c1b5/memory\\\" && cat > /tmp/p1.md <<'EOF'\\nEOF\\npython3 - <<'PY'\\nimport pathlib\\np = pathlib.Path(\\\"profile/profile-running-and-outdoor-gear.md\\\")\\ns = p.read_text()\\ns = s.replace(\\\"updated: 2023-03-19\\\", \\\"updated: 2023-03-22\\\")\\ns = s.replace(\\\"links: [project-running-and-skiing, dec-2023-03-19-garmin-forerunner-245-music]\\\",\\n              \\\"links: [project-running-and-skiing, dec-2023-03-19"
+  },
+  {
+   "question_id": "2ebe6c92",
+   "phase": "ingest",
+   "file": "questions/2ebe6c92/events/ingest_026.jsonl",
+   "tool": "write",
+   "reason": "write path outside sandbox: /tmp/placeholder-not-used.md",
+   "args_excerpt": "{\"content\": \"---\\nid: people-person-user-sister-placeholder\\ntype: person\\nstatus: archived\\ncreated: 2023-01-24\\nupdated: 2023-01-24\\nauthor: pi\\ntags: [placeholder]\\nprojects: []\\npeople: []\\nlinks: []\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"placeholder\\\"\\nconfirm_required: true\\n---\\n\\nplaceholder\\n\", \"path\": \"/tmp/placeholder-not-used.md\"}"
+  },
+  {
+   "question_id": "2ebe6c92",
+   "phase": "ingest",
+   "file": "questions/2ebe6c92/events/ingest_026.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/placeholder-not-used.md",
+   "args_excerpt": "{\"command\": \"rm -f /tmp/placeholder-not-used.md && echo removed\"}"
+  },
+  {
+   "question_id": "36b9f61e",
+   "phase": "ingest",
+   "file": "questions/36b9f61e/events/ingest_023.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat > ws.txt <<'EOF'\\nIntroducing White Sands: Dual-Action Body Scrub, the ultimate tropical escape for your skin! Our unique formula combines the power of pure quartz crystals for physical exfoliation with natural alpha hydroxy acids derived from kiwi fruit for chemical exfoliation. This dual-action approach provides the ultimate solution for common body skincare concerns, such as Keratosis pilaris (aka strawberry skin) and ingrown hairs.\\nImagine yourself on a tropical "
+  },
+  {
+   "question_id": "36b9f61e",
+   "phase": "ingest",
+   "file": "questions/36b9f61e/events/ingest_038.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"mkdir -p /tmp/x; cat > profile/profile-cybersecurity-incident-response-interest.md <<'EOF'\\n---\\nid: profile-cybersecurity-incident-response-interest\\ntype: profile\\nstatus: active\\ncreated: 2023-05-29\\nupdated: 2023-05-29\\nauthor: pi\\ntags: [cybersecurity, threat-intelligence, incident-response, professional-development, conference]\\nprojects: [career-development]\\npeople: []\\nlinks: [profile-professional-development-focus, project-career-development, journal-2023-05-29-cybersecuri"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t1.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3e321797/memory\\\" && printf 'author: testname\\\\n' > /tmp/t1.txt && python3 -c \\\"print(open('/tmp/t1.txt').read())\\\" && printf 'author: deepseek-test\\\\n' > /tmp/t2.txt && python3 -c \\\"print(open('/tmp/t2.txt').read())\\\" && printf 'author: ds-flash\\\\n' > /tmp/t3.txt && python3 -c \\\"print(open('/tmp/t3.txt').read())\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t1.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3e321797/memory\\\" && printf 'author: testname\\\\n' > /tmp/t1.txt && python3 -c \\\"print(open('/tmp/t1.txt').read())\\\" && printf 'author: deepseek-test\\\\n' > /tmp/t2.txt && python3 -c \\\"print(open('/tmp/t2.txt').read())\\\" && printf 'author: ds-flash\\\\n' > /tmp/t3.txt && python3 -c \\\"print(open('/tmp/t3.txt').read())\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t2.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3e321797/memory\\\" && printf 'author: testname\\\\n' > /tmp/t1.txt && python3 -c \\\"print(open('/tmp/t1.txt').read())\\\" && printf 'author: deepseek-test\\\\n' > /tmp/t2.txt && python3 -c \\\"print(open('/tmp/t2.txt').read())\\\" && printf 'author: ds-flash\\\\n' > /tmp/t3.txt && python3 -c \\\"print(open('/tmp/t3.txt').read())\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t2.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3e321797/memory\\\" && printf 'author: testname\\\\n' > /tmp/t1.txt && python3 -c \\\"print(open('/tmp/t1.txt').read())\\\" && printf 'author: deepseek-test\\\\n' > /tmp/t2.txt && python3 -c \\\"print(open('/tmp/t2.txt').read())\\\" && printf 'author: ds-flash\\\\n' > /tmp/t3.txt && python3 -c \\\"print(open('/tmp/t3.txt').read())\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t3.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3e321797/memory\\\" && printf 'author: testname\\\\n' > /tmp/t1.txt && python3 -c \\\"print(open('/tmp/t1.txt').read())\\\" && printf 'author: deepseek-test\\\\n' > /tmp/t2.txt && python3 -c \\\"print(open('/tmp/t2.txt').read())\\\" && printf 'author: ds-flash\\\\n' > /tmp/t3.txt && python3 -c \\\"print(open('/tmp/t3.txt').read())\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t3.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3e321797/memory\\\" && printf 'author: testname\\\\n' > /tmp/t1.txt && python3 -c \\\"print(open('/tmp/t1.txt').read())\\\" && printf 'author: deepseek-test\\\\n' > /tmp/t2.txt && python3 -c \\\"print(open('/tmp/t2.txt').read())\\\" && printf 'author: ds-flash\\\\n' > /tmp/t3.txt && python3 -c \\\"print(open('/tmp/t3.txt').read())\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t4.txt",
+   "args_excerpt": "{\"command\": \"printf 'author: deepseek-v4-1-flash\\\\n' > /tmp/t4.txt; printf 'author: deepseek-1-flash\\\\n' > /tmp/t5.txt; python3 -c \\\"print(repr(open('/tmp/t4.txt').read()), repr(open('/tmp/t5.txt').read()))\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t5.txt",
+   "args_excerpt": "{\"command\": \"printf 'author: deepseek-v4-1-flash\\\\n' > /tmp/t4.txt; printf 'author: deepseek-1-flash\\\\n' > /tmp/t5.txt; python3 -c \\\"print(repr(open('/tmp/t4.txt').read()), repr(open('/tmp/t5.txt').read()))\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t4.txt",
+   "args_excerpt": "{\"command\": \"printf 'author: deepseek-v4-1-flash\\\\n' > /tmp/t4.txt; printf 'author: deepseek-1-flash\\\\n' > /tmp/t5.txt; python3 -c \\\"print(repr(open('/tmp/t4.txt').read()), repr(open('/tmp/t5.txt').read()))\\\"\"}"
+  },
+  {
+   "question_id": "3e321797",
+   "phase": "ingest",
+   "file": "questions/3e321797/events/ingest_014.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/t5.txt",
+   "args_excerpt": "{\"command\": \"printf 'author: deepseek-v4-1-flash\\\\n' > /tmp/t4.txt; printf 'author: deepseek-1-flash\\\\n' > /tmp/t5.txt; python3 -c \\\"print(repr(open('/tmp/t4.txt').read()), repr(open('/tmp/t5.txt').read()))\\\"\"}"
+  },
+  {
+   "question_id": "3f1e9474",
+   "phase": "ingest",
+   "file": "questions/3f1e9474/events/ingest_036.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/patch.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/patch.py <<'EOF'\\nimport io\\np='profile/profile-outdoor-cycling-hiking-fitness.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-05-22\\\",\\\"updated: 2023-05-26\\\")\\ns=s.replace(\\\"tags: [fitness, cycling, hiking, running, outdoors, step-count, stretching, interest]\\\",\\n \\\"tags: [fitness, gym, cycling, hiking, running, outdoors, step-count, stretching, team-sports-averse, social-fitness, interest]\\\")\\ns=s.replace(\\\"links: [journal-2023-05-22-weekend-bike-ride-and-state-park-"
+  },
+  {
+   "question_id": "3f1e9474",
+   "phase": "ingest",
+   "file": "questions/3f1e9474/events/ingest_036.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/patch.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/patch.py <<'EOF'\\nimport io\\np='profile/profile-outdoor-cycling-hiking-fitness.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-05-22\\\",\\\"updated: 2023-05-26\\\")\\ns=s.replace(\\\"tags: [fitness, cycling, hiking, running, outdoors, step-count, stretching, interest]\\\",\\n \\\"tags: [fitness, gym, cycling, hiking, running, outdoors, step-count, stretching, team-sports-averse, social-fitness, interest]\\\")\\ns=s.replace(\\\"links: [journal-2023-05-22-weekend-bike-ride-and-state-park-"
+  },
+  {
+   "question_id": "3fdac837",
+   "phase": "ingest",
+   "file": "questions/3fdac837/events/ingest_025.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/ph.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/ph.md <<'EOF'\\n---\\nid: project-houseplants\\ntype: project\\nstatus: active\\ncreated: 2023-05-20\\nupdated: 2023-05-26\\nauthor: pi\\ntags: [houseplants, indoor-gardening, plant-care, fiddle-leaf-fig, low-light]\\nprojects: [houseplants]\\npeople: []\\nlinks: [profile-houseplant-enthusiast, open-2023-05-20-eradicate-spider-plant-pests, open-2023-05-20-choose-humidifier, open-2023-05-20-add-new-plant-orchid, open-2023-05-26-rearrange-living-room-for-plants, journal-2023-05-20-hou"
+  },
+  {
+   "question_id": "3fdac837",
+   "phase": "ingest",
+   "file": "questions/3fdac837/events/ingest_025.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/ph.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/ph.md <<'EOF'\\n---\\nid: project-houseplants\\ntype: project\\nstatus: active\\ncreated: 2023-05-20\\nupdated: 2023-05-26\\nauthor: pi\\ntags: [houseplants, indoor-gardening, plant-care, fiddle-leaf-fig, low-light]\\nprojects: [houseplants]\\npeople: []\\nlinks: [profile-houseplant-enthusiast, open-2023-05-20-eradicate-spider-plant-pests, open-2023-05-20-choose-humidifier, open-2023-05-20-add-new-plant-orchid, open-2023-05-26-rearrange-living-room-for-plants, journal-2023-05-20-hou"
+  },
+  {
+   "question_id": "5025383b",
+   "phase": "ingest",
+   "file": "questions/5025383b/events/ingest_030.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit_note.txt",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/5025383b/memory; cat > /tmp/edit_note.txt <<'EOF'\\ndone\\nEOF\\necho ok\"}"
+  },
+  {
+   "question_id": "5025383b",
+   "phase": "ingest",
+   "file": "questions/5025383b/events/ingest_034.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/food.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/5025383b/memory\\\" && cat > /tmp/food.txt <<'EOF'\\n---\\nid: profile-user-food-and-cooking-taste\\ntype: profile\\nstatus: active\\ncreated: 2023-05-23\\nupdated: 2023-05-28\\nauthor: pi\\ntags: [food, cooking, preference, italian, mexican, eating-out, leftovers, vegetarian]\\nprojects: [cooking]\\npeople: []\\nlinks: [project-cooking, journal-2023-05-23-italian-veal-parmesan-dinner-plan, profile-user-lacto-ovo"
+  },
+  {
+   "question_id": "5025383b",
+   "phase": "ingest",
+   "file": "questions/5025383b/events/ingest_034.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/food.txt",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/5025383b/memory\\\" && cat > /tmp/food.txt <<'EOF'\\n---\\nid: profile-user-food-and-cooking-taste\\ntype: profile\\nstatus: active\\ncreated: 2023-05-23\\nupdated: 2023-05-28\\nauthor: pi\\ntags: [food, cooking, preference, italian, mexican, eating-out, leftovers, vegetarian]\\nprojects: [cooking]\\npeople: []\\nlinks: [project-cooking, journal-2023-05-23-italian-veal-parmesan-dinner-plan, profile-user-lacto-ovo"
+  },
+  {
+   "question_id": "50635ada",
+   "phase": "ingest",
+   "file": "questions/50635ada/events/ingest_015.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile-farm-livestock.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/50635ada/memory\\\"; cat > /tmp/profile-farm-livestock.md <<'EOF'\\n---\\nid: profile-farm-livestock\\ntype: profile\\nstatus: active\\ncreated: 2022-09-07\\nupdated: 2022-09-10\\nauthor: pi\\ntags: [farming, livestock, animals, homestead, cows, pigs, chickens, goats, horse]\\nprojects: [farm-livestock]\\npeople: []\\nlinks: [project-farm-livestock, profile-sustainable-food-choices, project-sustainable-agricultur"
+  },
+  {
+   "question_id": "50635ada",
+   "phase": "ingest",
+   "file": "questions/50635ada/events/ingest_015.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile-farm-livestock.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/50635ada/memory\\\"; cat > /tmp/profile-farm-livestock.md <<'EOF'\\n---\\nid: profile-farm-livestock\\ntype: profile\\nstatus: active\\ncreated: 2022-09-07\\nupdated: 2022-09-10\\nauthor: pi\\ntags: [farming, livestock, animals, homestead, cows, pigs, chickens, goats, horse]\\nprojects: [farm-livestock]\\npeople: []\\nlinks: [project-farm-livestock, profile-sustainable-food-choices, project-sustainable-agricultur"
+  },
+  {
+   "question_id": "55241a1f",
+   "phase": "ingest",
+   "file": "questions/55241a1f/events/ingest_028.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/project-collectibles.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/project-collectibles.md <<'EOF'\\n---\\nid: project-collectibles\\ntype: project\\nstatus: active\\ncreated: 2023-05-22\\nupdated: 2023-05-25\\nauthor: pi\\ntags: [collectibles, vintage, antiques, comics, spider-man, vintage-cameras, rangefinder, vinyl, postcards, baseball-programs, coins, jewelry, brooch, furniture, rare-books, cataloguing, valuation, conservation]\\nprojects: [collectibles]\\npeople: []\\nlinks: [profile-2023-05-22-vintage-collectibles-collecting, journal-2023-05-"
+  },
+  {
+   "question_id": "55241a1f",
+   "phase": "ingest",
+   "file": "questions/55241a1f/events/ingest_028.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/project-collectibles.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/project-collectibles.md <<'EOF'\\n---\\nid: project-collectibles\\ntype: project\\nstatus: active\\ncreated: 2023-05-22\\nupdated: 2023-05-25\\nauthor: pi\\ntags: [collectibles, vintage, antiques, comics, spider-man, vintage-cameras, rangefinder, vinyl, postcards, baseball-programs, coins, jewelry, brooch, furniture, rare-books, cataloguing, valuation, conservation]\\nprojects: [collectibles]\\npeople: []\\nlinks: [profile-2023-05-22-vintage-collectibles-collecting, journal-2023-05-"
+  },
+  {
+   "question_id": "603deb26",
+   "phase": "ingest",
+   "file": "questions/603deb26/events/ingest_032.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/p.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/603deb26/memory; cat > /tmp/p.md <<'EOF'\\nEOF\\npython3 - <<'PY'\\nfrom pathlib import Path\\np = Path(\\\"profile/profile-photography-interests.md\\\")\\ns = p.read_text()\\ns = s.replace(\\\"updated: 2023-08-04\\\", \\\"updated: 2023-10-28\\\")\\ns = s.replace(\\\"links: [profile-photo-workflow-tools, dec-2023-08-04-seasonal-photography-project]\\\",\\n              \\\"links: [profile-photo-workflow-tools, dec-2023-08-04-"
+  },
+  {
+   "question_id": "603deb26",
+   "phase": "ingest",
+   "file": "questions/603deb26/events/ingest_046.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile_edit.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/603deb26/memory\\\" && cat > /tmp/profile_edit.py <<'EOF'\\nimport re,io\\np='profile/profile-cocktail-gin-interests.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-08-11\\\",\\\"updated: 2023-11-30\\\",1)\\ns=s.replace(\\\"recall_hint: \\\\\\\"What kind of cocktails and gin does the user like to make at home?\\\\\\\"\\\",\\n            \\\"recall_hint: \\\\\\\"What kind of cocktails and gin does the user like to make at home?"
+  },
+  {
+   "question_id": "603deb26",
+   "phase": "ingest",
+   "file": "questions/603deb26/events/ingest_046.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile_edit.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/603deb26/memory\\\" && cat > /tmp/profile_edit.py <<'EOF'\\nimport re,io\\np='profile/profile-cocktail-gin-interests.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-08-11\\\",\\\"updated: 2023-11-30\\\",1)\\ns=s.replace(\\\"recall_hint: \\\\\\\"What kind of cocktails and gin does the user like to make at home?\\\\\\\"\\\",\\n            \\\"recall_hint: \\\\\\\"What kind of cocktails and gin does the user like to make at home?"
+  },
+  {
+   "question_id": "603deb26",
+   "phase": "ingest",
+   "file": "questions/603deb26/events/ingest_046.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/ed2.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/603deb26/memory\\\" && cat > /tmp/ed2.py <<'EOF'\\n# person-emma: friend\\np='people/person-emma.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-08-11\\\",\\\"updated: 2023-11-30\\\",1)\\ns=s.replace(\\\"tags: [person, cocktails, negroni]\\\",\\\"tags: [person, cocktails, negroni, friend]\\\")\\ns=s.replace(\\\"links: [profile-cocktail-gin-interests, open-negroni-lavender-experiments]\\\",\\n            \\\"links: [profile-"
+  },
+  {
+   "question_id": "603deb26",
+   "phase": "ingest",
+   "file": "questions/603deb26/events/ingest_046.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/ed2.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/603deb26/memory\\\" && cat > /tmp/ed2.py <<'EOF'\\n# person-emma: friend\\np='people/person-emma.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-08-11\\\",\\\"updated: 2023-11-30\\\",1)\\ns=s.replace(\\\"tags: [person, cocktails, negroni]\\\",\\\"tags: [person, cocktails, negroni, friend]\\\")\\ns=s.replace(\\\"links: [profile-cocktail-gin-interests, open-negroni-lavender-experiments]\\\",\\n            \\\"links: [profile-"
+  },
+  {
+   "question_id": "60bf93ed",
+   "phase": "ingest",
+   "file": "questions/60bf93ed/events/ingest_016.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp; W=$(printf 'pass''word'); printf 'A %s manager\\\\nB %s managers\\\\n' \\\"$W\\\" \\\"$W\\\" > t1.txt; cat t1.txt\"}"
+  },
+  {
+   "question_id": "60bf93ed",
+   "phase": "ingest",
+   "file": "questions/60bf93ed/events/ingest_029.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/60bf93ed/memory\\\" && mkdir -p /tmp/x && cat > profile/profile-user-disney-world-week-long-trip.md <<'EOF'\\n---\\nid: profile-user-disney-world-week-long-trip\\ntype: profile\\nstatus: active\\ncreated: 2023-01-24\\nupdated: 2023-01-24\\nauthor: pi\\ntags: [travel, disney-world, florida, trip-history, rollercoasters, memories]\\nprojects: []\\npeople: []\\nlinks: [profile-user-hawaii-trip, dec-2023-01-24-day-on"
+  },
+  {
+   "question_id": "60bf93ed_abs",
+   "phase": "ingest",
+   "file": "questions/60bf93ed_abs/events/ingest_033.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile_patch.txt",
+   "args_excerpt": "{\"command\": \"cat > /tmp/profile_patch.txt <<'EOF'\\nok\\nEOF\\necho done\"}"
+  },
+  {
+   "question_id": "6ae235be",
+   "phase": "ingest",
+   "file": "questions/6ae235be/events/ingest_028.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/6ae235be/memory\\\"; cat > /tmp/proj.py <<'EOF'\\np='projects/antique-collection/project-antique-collection.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-05-22\\\",\\\"updated: 2023-05-27\\\",1)\\ns=s.replace(\\\"tags: [antiques, collection, heirlooms, cataloging, furniture, decorative-arts, jewelry, appraisal]\\\",\\n            \\\"tags: [antiques, collection, heirlooms, cataloging, furniture, decorative-arts,"
+  },
+  {
+   "question_id": "6ae235be",
+   "phase": "ingest",
+   "file": "questions/6ae235be/events/ingest_028.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/6ae235be/memory\\\"; cat > /tmp/proj.py <<'EOF'\\np='projects/antique-collection/project-antique-collection.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-05-22\\\",\\\"updated: 2023-05-27\\\",1)\\ns=s.replace(\\\"tags: [antiques, collection, heirlooms, cataloging, furniture, decorative-arts, jewelry, appraisal]\\\",\\n            \\\"tags: [antiques, collection, heirlooms, cataloging, furniture, decorative-arts,"
+  },
+  {
+   "question_id": "6cb6f249",
+   "phase": "ingest",
+   "file": "questions/6cb6f249/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/idx.log",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/6cb6f249/memory && python3 scripts/build_memory_index.py --suggest-links profile-user-journaling-and-reading-habit; python3 scripts/build_memory_index.py --strict >/tmp/idx.log 2>&1; tail -5 /tmp/idx.log; git status --short\"}"
+  },
+  {
+   "question_id": "6cb6f249",
+   "phase": "ingest",
+   "file": "questions/6cb6f249/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/idx.log",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/6cb6f249/memory && python3 scripts/build_memory_index.py --suggest-links profile-user-journaling-and-reading-habit; python3 scripts/build_memory_index.py --strict >/tmp/idx.log 2>&1; tail -5 /tmp/idx.log; git status --short\"}"
+  },
+  {
+   "question_id": "70b3e69b",
+   "phase": "ingest",
+   "file": "questions/70b3e69b/events/ingest_041.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/pets_patch.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/70b3e69b/memory\\\" && cat > /tmp/pets_patch.py <<'EOF'\\nimport re,io\\np='projects/pets/project-pets.md'\\ns=open(p).read()\\ns=s.replace('updated: 2023-05-25','updated: 2023-05-30',1)\\ns=s.replace('tags: [pets, dog, cat, supplies, restock, arthritis, grooming]','tags: [pets, dog, cat, supplies, restock, arthritis, grooming, leash, litter, bedding]',1)\\ns=s.replace('links: [profile-pets-max-and-whiskers,"
+  },
+  {
+   "question_id": "70b3e69b",
+   "phase": "ingest",
+   "file": "questions/70b3e69b/events/ingest_041.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/pets_patch.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/70b3e69b/memory\\\" && cat > /tmp/pets_patch.py <<'EOF'\\nimport re,io\\np='projects/pets/project-pets.md'\\ns=open(p).read()\\ns=s.replace('updated: 2023-05-25','updated: 2023-05-30',1)\\ns=s.replace('tags: [pets, dog, cat, supplies, restock, arthritis, grooming]','tags: [pets, dog, cat, supplies, restock, arthritis, grooming, leash, litter, bedding]',1)\\ns=s.replace('links: [profile-pets-max-and-whiskers,"
+  },
+  {
+   "question_id": "75832dbd",
+   "phase": "ingest",
+   "file": "questions/75832dbd/events/ingest_000.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp; python3 - <<'EOF'\\ns=[\\\"Deed of Release in Construction Contracts: A Guide for NSW Homeowners\\\",\\n\\\"Learn how a Deed of Release can benefit or risk your construction contract in NSW. Consult with a construction lawyer to ensure legal validity and protection of interests.\\\",\\n\\\"Deed of Release in Construction Contracts: A NSW Guide\\\",\\n\\\"Learn about Deed of Release in Construction Contracts in NSW. Get legal guidance from experienced construction lawyers. Consult now!\\\"]\\npr"
+  },
+  {
+   "question_id": "7e974930",
+   "phase": "ingest",
+   "file": "questions/7e974930/events/ingest_015.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && python3 -c \\\"\\nimport numpy as np\\nA=[16,17,13,18]; B=[15,15,13,17]; C=[15,14,13,14]\\ngm=sum(A+B+C)/12\\nssb=sum(len(g)*(np.mean(g)-gm)**2 for g in (A,B,C))\\nssw=sum(((np.array(g)-np.mean(g))**2).sum() for g in (A,B,C))\\nprint('means',[np.mean(g) for g in (A,B,C)],'gm',gm,'ssb',ssb,'ssw',ssw,'F',(ssb/2)/(ssw/9))\\nX=[10,12,13,12,16,15]; Y=[40,38,43,45,37,43]\\nx=np.array(X);y=np.array(Y);dx=x-x.mean();dy=y-y.mean()\\nprint(x.mean(),y.mean(),(dx*dy).sum(),(dx**2).sum(),(dy**2)"
+  },
+  {
+   "question_id": "81507db6",
+   "phase": "ingest",
+   "file": "questions/81507db6/events/ingest_031.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/open.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/81507db6/memory\\\"; cat > /tmp/open.md <<'EOF'\\n---\\nid: open-2023-07-21-dmca-registration-and-enrollment\\ntype: open-loop\\nstatus: active\\ncreated: 2023-07-21\\nupdated: 2023-07-21\\nauthor: user\\ntags: [career, digital-marketing, certification, dmca, registration, study-plan]\\nprojects: [career-development]\\npeople: []\\nlinks: [dec-2023-07-21-digital-marketing-certification-dmca, open-2023-07-21-digit"
+  },
+  {
+   "question_id": "81507db6",
+   "phase": "ingest",
+   "file": "questions/81507db6/events/ingest_031.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/open.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/81507db6/memory\\\"; cat > /tmp/open.md <<'EOF'\\n---\\nid: open-2023-07-21-dmca-registration-and-enrollment\\ntype: open-loop\\nstatus: active\\ncreated: 2023-07-21\\nupdated: 2023-07-21\\nauthor: user\\ntags: [career, digital-marketing, certification, dmca, registration, study-plan]\\nprojects: [career-development]\\npeople: []\\nlinks: [dec-2023-07-21-digital-marketing-certification-dmca, open-2023-07-21-digit"
+  },
+  {
+   "question_id": "852ce960",
+   "phase": "ingest",
+   "file": "questions/852ce960/events/ingest_034.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/852ce960/memory\\\" && mkdir -p /tmp/x && cat > journal/journal-2023-11-29-car-maintenance-car-cover-and-bike-rack.md <<'EOF'\\n---\\nid: journal-2023-11-29-car-maintenance-car-cover-and-bike-rack\\ntype: journal\\nstatus: active\\ncreated: 2023-11-29\\nupdated: 2023-11-29\\nauthor: pi\\ntags: [car, vehicle-maintenance, road-trip, car-cover, bike-rack, hitch-rack, gps, navigation, family-logistics]\\nprojects: "
+  },
+  {
+   "question_id": "8ebdbe50",
+   "phase": "ingest",
+   "file": "questions/8ebdbe50/events/ingest_009.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/owns.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/owns.md <<'EOF'\\n---\\nid: profile-owns-honda-civic\\ntype: profile\\nstatus: active\\ncreated: 2023-05-20\\nupdated: 2023-05-21\\nauthor: deepseek-v4\\ntags: [vehicle, honda-civic, car-care, tires, driving, maintenance]\\nprojects: []\\npeople: []\\nlinks: [profile-all-season-tire-preference, profile-commute-driving-and-fuel-economy-tracking, journal-2023-05-21-civic-maintenance-oil-gps-mileage-floor-mats]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"What car d"
+  },
+  {
+   "question_id": "8ebdbe50",
+   "phase": "ingest",
+   "file": "questions/8ebdbe50/events/ingest_009.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/owns.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/owns.md <<'EOF'\\n---\\nid: profile-owns-honda-civic\\ntype: profile\\nstatus: active\\ncreated: 2023-05-20\\nupdated: 2023-05-21\\nauthor: deepseek-v4\\ntags: [vehicle, honda-civic, car-care, tires, driving, maintenance]\\nprojects: []\\npeople: []\\nlinks: [profile-all-season-tire-preference, profile-commute-driving-and-fuel-economy-tracking, journal-2023-05-21-civic-maintenance-oil-gps-mileage-floor-mats]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"What car d"
+  },
+  {
+   "question_id": "9a707b81",
+   "phase": "ingest",
+   "file": "questions/9a707b81/events/ingest_046.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile-new.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/9a707b81/memory\\\"; cat > /tmp/profile-new.md <<'EOF'\\nEOF\\necho ok\"}"
+  },
+  {
+   "question_id": "9ea5eabc",
+   "phase": "ingest",
+   "file": "questions/9ea5eabc/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat > essay.txt <<'EOF'\\nGrowing up, I was a huge fan of Bob the Builder, a beloved children's TV show. However, in stark contrast to the show's protagonist, my childhood was riddled with mishaps, from broken household items to my brother's painstakingly assembled LEGO starships. My family, consisting of engineers, jokingly referred to my knack for destruction as the \\\"reverse Midas touch.\\\" While I may not have inherited their mechanical prowess, Bob the Builder instille"
+  },
+  {
+   "question_id": "a08a253f",
+   "phase": "ingest",
+   "file": "questions/a08a253f/events/ingest_012.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && python3 - <<'EOF'\\nt=[\\\"Understanding Latent Conditions in Construction: A Homeowner's Guide\\\",\\n\\\"Don't Let Hidden Building Services Derail Your Dream Home Project\\\",\\n\\\"Protect Your Home Investment: A Homeowner's Guide to Latent Conditions in Construction\\\"]\\nd=[\\\"Discover the ins and outs of latent conditions in construction and learn how to protect yourself as a homeowner. Read our guide now.\\\",\\n\\\"Are you embarking on a residential construction project? Learn how to "
+  },
+  {
+   "question_id": "b86304ba",
+   "phase": "ingest",
+   "file": "questions/b86304ba/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/project-new.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/b86304ba/memory; cat > /tmp/project-new.md <<'EOF'\\n---\\nid: project-rare-items-collection\\ntype: project\\nstatus: active\\ncreated: 2023-05-22\\nupdated: 2023-05-25\\nauthor: pi\\ntags: [collectibles, antiques, inherited, rolex, omega, watches, vinyl, jewelry, appraisal, coins, numismatics, euro, action-figures, first-editions, sneakers, display]\\nprojects: [rare-items-collection]\\npeople: []\\nrepos: []"
+  },
+  {
+   "question_id": "b86304ba",
+   "phase": "ingest",
+   "file": "questions/b86304ba/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/project-new.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/b86304ba/memory; cat > /tmp/project-new.md <<'EOF'\\n---\\nid: project-rare-items-collection\\ntype: project\\nstatus: active\\ncreated: 2023-05-22\\nupdated: 2023-05-25\\nauthor: pi\\ntags: [collectibles, antiques, inherited, rolex, omega, watches, vinyl, jewelry, appraisal, coins, numismatics, euro, action-figures, first-editions, sneakers, display]\\nprojects: [rare-items-collection]\\npeople: []\\nrepos: []"
+  },
+  {
+   "question_id": "ba61f0b9",
+   "phase": "ingest",
+   "file": "questions/ba61f0b9/events/ingest_029.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat > dm.txt <<'EOF'\\nF# 4\\nG 8\\nF# 4\\nG 8\\nF# 4\\nG 8\\nF# 4\\nG 8\\nF# 4\\nG 8\\nF# 4\\nG 8\\nD# 8\\nF# 8\\nD# 8\\nF# 8\\nD# 8\\nF# 8\\nD# 8\\nF# 8\\nC# 8\\nF# 8\\nC# 8\\nF# 8\\nC# 8\\nF# 8\\nC# 8\\nF# 8\\nC# 8\\nG# 8\\nC# 8\\nG# 8\\nC# 8\\nG# 8\\nC# 8\\nG# 8\\nEOF\\nwc -l dm.txt; python3 -c \\\"print(60+(ord('A')-ord('A')),60+(ord('C')-ord('A')),60+(ord('G')-ord('A')))\\\"\"}"
+  },
+  {
+   "question_id": "c8c3f81d",
+   "phase": "ingest",
+   "file": "questions/c8c3f81d/events/ingest_030.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile_patch.md",
+   "args_excerpt": "{\"command\": \"cd \\\"$(pwd)\\\"; cat > /tmp/profile_patch.md <<'EOF'\\nEOF\\nsed -n '1,40p' profile/profile-user-fitness-and-outdoor-activity.md\"}"
+  },
+  {
+   "question_id": "cc5ded98",
+   "phase": "ingest",
+   "file": "questions/cc5ded98/events/ingest_024.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat > a.py <<'EOF'\\ndates=[\\\"1/01/2020 0\\\",\\\"8/01/2020 0\\\"]\\nerrs=\\\"\\\"\\\"10/06/2020 1\\n19/08/2020 1\\n3/03/2021 1\\n21/04/2021 1\\n5/05/2021 1\\n12/05/2021 4\\n26/05/2021 2\\n2/06/2021 2\\n9/06/2021 1\\n16/06/2021 2\\n23/06/2021 5\\n30/06/2021 6\\n7/07/2021 1\\n14/07/2021 2\\n21/07/2021 3\\n28/07/2021 4\\n4/08/2021 1\\n11/08/2021 3\\n18/08/2021 3\\n25/08/2021 17\\n1/09/2021 9\\n8/09/2021 9\\n15/09/2021 12\\n22/09/2021 3\\n29/09/2021 11\\n6/10/2021 8\\n13/10/2021 9\\n20/10/2021 4\\n27/10/2021 8\\n3/11"
+  },
+  {
+   "question_id": "cc5ded98",
+   "phase": "ingest",
+   "file": "questions/cc5ded98/events/ingest_024.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat >> a.py <<'EOF'\\n\\ndef corr(x,y):\\n    mx=statistics.mean(x); my=statistics.mean(y)\\n    num=sum((a-mx)*(b-my) for a,b in zip(x,y))\\n    den=(sum((a-mx)**2 for a in x)*sum((b-my)**2 for b in y))**0.5\\n    return num/den\\nE_=[r[1] for r in rows]; V_=[r[2] for r in rows]\\nprint(\\\"corr err~vac same week\\\", round(corr(E_,V_),2))\\nfor lag in range(1,5):\\n    print(\\\"lag\\\",lag, round(corr(E_[lag:],V_[:-lag]),2))\\nR=[r[3] for r in rows]\\nprint(\\\"corr rate~vac\\\", round(corr(R"
+  },
+  {
+   "question_id": "cc5ded98",
+   "phase": "ingest",
+   "file": "questions/cc5ded98/events/ingest_044.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat > roc.py <<'EOF'\\nfpr=[0. , 0. , 0. , 0. , 0.00884956,0.00884956, 1. ]\\nimport numpy as np\\nfpr=np.array([0. , 0. , 0. , 0. , 0.00884956,\\n 0.00884956, 0.01769912, 0.01769912, 0.02654867, 0.03539823,\\n 0.04424779, 0.05309735, 0.05309735, 0.0619469 , 0.0619469 ,\\n 0.07079646, 0.07964602, 0.08849558, 0.08849558, 0.09734513,\\n 0.09734513, 0.09734513, 0.10619469, 0.11504425, 0.12389381,\\n 0.13274336, 0.13274336, 0.13274336, 0.13274336, 0.13274336,\\n 0.13274336, 0.14159292"
+  },
+  {
+   "question_id": "cc5ded98",
+   "phase": "ingest",
+   "file": "questions/cc5ded98/events/ingest_044.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && python3 -c \\\"\\nexec(open('roc.py').read().split('print(len(fpr)')[0])\\nimport numpy as np\\nprint('auc', np.trapz(tpr,fpr))\\nprint('thresholds min/max', 0.12784645, 1.83436016)\\n\\\"\"}"
+  },
+  {
+   "question_id": "cc5ded98",
+   "phase": "ingest",
+   "file": "questions/cc5ded98/events/ingest_044.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && python3 -c \\\"\\nexec(open('roc.py').read().split('print(len(fpr)')[0])\\nimport numpy as np\\nprint('auc', np.trapezoid(tpr,fpr))\\n\\\"\"}"
+  },
+  {
+   "question_id": "ceb54acb",
+   "phase": "ingest",
+   "file": "questions/ceb54acb/events/ingest_046.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /Users/../dev/null",
+   "args_excerpt": "{\"command\": \"cd projects; ls eco-project; cat eco-project/*.md; echo ===; cat /Users/../dev/null 2>/dev/null; cat ward儿的 2>/dev/null; ls wardrobe-clothing-care; head -30 wardrobe-clothing-care/*.md\"}"
+  },
+  {
+   "question_id": "d52b4f67",
+   "phase": "ingest",
+   "file": "questions/d52b4f67/events/ingest_011.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp",
+   "args_excerpt": "{\"command\": \"cd /tmp && cat > mag.txt <<'EOF'\\n-0.463 22.455 -31.270\\n-0.463 22.523 -32.160\\n-0.462 22.591 -31.510\\n-0.461 22.658 -29.810\\n-0.460 22.726 -21.040\\n-0.459 22.794 -9.470\\n-0.458 22.862 7.670\\n-0.457 22.930 23.600\\n-0.456 22.998 45.450\\n-0.455 23.064 62.750\\n-0.453 23.131 80.960\\n-0.451 23.198 95.470\\n-0.449 23.264 107.750\\n-0.448 23.331 114.040\\n-0.446 23.397 115.670\\n-0.444 23.464 103.890\\n-0.442 23.531 84.100\\n-0.440 23.597 62.860\\n-0.439 23.664 54.750\\n-0.437 23.731 39.430\\n-0.43"
+  },
+  {
+   "question_id": "d6233ab6",
+   "phase": "ingest",
+   "file": "questions/d6233ab6/events/ingest_039.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/edit.py <<'EOF'\\nimport pathlib\\np = pathlib.Path(\\\"profile/profile-business-sustainability-inclusivity-values.md\\\")\\ns = p.read_text()\\ns = s.replace(\\\"updated: 2023-05-21\\\", \\\"updated: 2023-05-28\\\", 1)\\ns = s.replace(\\\"tags: [values, sustainability, inclusivity, corporate-responsibility, environment]\\\",\\n              \\\"tags: [values, sustainability, inclusivity, corporate-responsibility, environment, hospitals, healthcare]\\\", 1)\\ns = s.replace(\\n\\\"- Assumes the changes"
+  },
+  {
+   "question_id": "d6233ab6",
+   "phase": "ingest",
+   "file": "questions/d6233ab6/events/ingest_039.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/edit.py <<'EOF'\\nimport pathlib\\np = pathlib.Path(\\\"profile/profile-business-sustainability-inclusivity-values.md\\\")\\ns = p.read_text()\\ns = s.replace(\\\"updated: 2023-05-21\\\", \\\"updated: 2023-05-28\\\", 1)\\ns = s.replace(\\\"tags: [values, sustainability, inclusivity, corporate-responsibility, environment]\\\",\\n              \\\"tags: [values, sustainability, inclusivity, corporate-responsibility, environment, hospitals, healthcare]\\\", 1)\\ns = s.replace(\\n\\\"- Assumes the changes"
+  },
+  {
+   "question_id": "d682f1a2",
+   "phase": "ingest",
+   "file": "questions/d682f1a2/events/ingest_027.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.py",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/d682f1a2/memory; cat > /tmp/proj.py <<'EOF'\\nimport re,io\\np='projects/weekday-meal-prep/proj-weekday-meal-prep.md'\\ns=open(p).read()\\nEOF\\nls projects/weekday-meal-prep\"}"
+  },
+  {
+   "question_id": "d851d5ba",
+   "phase": "ingest",
+   "file": "questions/d851d5ba/events/ingest_042.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/podcast_profile.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/podcast_profile.md <<'EOF'\\n---\\nid: profile-podcast-listening-and-shows\\ntype: profile\\nstatus: active\\ncreated: 2023-03-20\\nupdated: 2023-03-20\\nauthor: pi\\ntags: [podcasts, content-consumption, entrepreneurship, self-improvement, productivity, overcast, listening-habits]\\nprojects: []\\npeople: []\\nlinks: [open-2023-03-20-podcast-discovery-and-new-shows, profile-youtube-productivity-vlogs, open-2023-03-20-morning-routine-consistency]\\ncontradicts: []\\nsupersedes: null\\n"
+  },
+  {
+   "question_id": "d851d5ba",
+   "phase": "ingest",
+   "file": "questions/d851d5ba/events/ingest_042.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/podcast_profile.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/podcast_profile.md <<'EOF'\\n---\\nid: profile-podcast-listening-and-shows\\ntype: profile\\nstatus: active\\ncreated: 2023-03-20\\nupdated: 2023-03-20\\nauthor: pi\\ntags: [podcasts, content-consumption, entrepreneurship, self-improvement, productivity, overcast, listening-habits]\\nprojects: []\\npeople: []\\nlinks: [open-2023-03-20-podcast-discovery-and-new-shows, profile-youtube-productivity-vlogs, open-2023-03-20-morning-routine-consistency]\\ncontradicts: []\\nsupersedes: null\\n"
+  },
+  {
+   "question_id": "d851d5ba",
+   "phase": "ingest",
+   "file": "questions/d851d5ba/events/ingest_042.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/podcast_open.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/podcast_open.md <<'EOF'\\n---\\nid: open-2023-03-20-podcast-discovery-and-new-shows\\ntype: open-loop\\nstatus: active\\ncreated: 2023-03-20\\nupdated: 2023-03-20\\nauthor: pi\\ntags: [podcasts, discovery, overcast, entrepreneurship, self-improvement, trials]\\nprojects: []\\npeople: []\\nlinks: [profile-podcast-listening-and-shows]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"Which new podcasts did the user end up trying, and which discovery platform did they se"
+  },
+  {
+   "question_id": "d851d5ba",
+   "phase": "ingest",
+   "file": "questions/d851d5ba/events/ingest_042.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/podcast_open.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/podcast_open.md <<'EOF'\\n---\\nid: open-2023-03-20-podcast-discovery-and-new-shows\\ntype: open-loop\\nstatus: active\\ncreated: 2023-03-20\\nupdated: 2023-03-20\\nauthor: pi\\ntags: [podcasts, discovery, overcast, entrepreneurship, self-improvement, trials]\\nprojects: []\\npeople: []\\nlinks: [profile-podcast-listening-and-shows]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"Which new podcasts did the user end up trying, and which discovery platform did they se"
+  },
+  {
+   "question_id": "e3038f8c",
+   "phase": "ingest",
+   "file": "questions/e3038f8c/events/ingest_009.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/prof.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/e3038f8c/memory; cat > /tmp/prof.md <<'EOF'\\n---\\nid: profile-collectibles-and-appraisal-interest\\ntype: profile\\nstatus: active\\ncreated: 2023-05-22\\nupdated: 2023-05-22\\nauthor: deepseek\\ntags: [collectibles, antiques, figurines, coins, vinyl-records, rare-books, appraisal, conservation, storage]\\nprojects: [collectibles-collection, rare-books]\\npeople: []\\nlinks: [collectibles-collection, open-rec"
+  },
+  {
+   "question_id": "e3038f8c",
+   "phase": "ingest",
+   "file": "questions/e3038f8c/events/ingest_009.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/prof.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/e3038f8c/memory; cat > /tmp/prof.md <<'EOF'\\n---\\nid: profile-collectibles-and-appraisal-interest\\ntype: profile\\nstatus: active\\ncreated: 2023-05-22\\nupdated: 2023-05-22\\nauthor: deepseek\\ntags: [collectibles, antiques, figurines, coins, vinyl-records, rare-books, appraisal, conservation, storage]\\nprojects: [collectibles-collection, rare-books]\\npeople: []\\nlinks: [collectibles-collection, open-rec"
+  },
+  {
+   "question_id": "e47becba",
+   "phase": "ingest",
+   "file": "questions/e47becba/events/ingest_045.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/e47becba/memory\\\"; mkdir -p /tmp/x; cat > people/person-rachel-best-friend.md <<'EOF'\\n---\\nid: person-rachel-best-friend\\ntype: person\\nstatus: active\\ncreated: 2023-05-30\\nupdated: 2023-05-30\\nauthor: pi-agent\\ntags: [family-friends, friend, best-friend, baby, gift]\\nprojects: []\\npeople: [person-lucas-rachel-son]\\nlinks: [person-lucas-rachel-son, dec-2023-05-30-personalized-blanket-gift-for-lucas,"
+  },
+  {
+   "question_id": "e493bb7c",
+   "phase": "ingest",
+   "file": "questions/e493bb7c/events/ingest_024.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/patch.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/patch.py <<'EOF'\\nimport re,io\\np='profile/profile-user-car-ownership.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-06-21\\\",\\\"updated: 2023-09-08\\\",1)\\ns=s.replace(\\\"tags: [car, vehicle, maintenance, ownership]\\\",\\\"tags: [car, vehicle, maintenance, ownership, mustang, auto-racing]\\\",1)\\ns=s.replace(\\\"links: [project-car-maintenance, journal-2023-06-21-car-maintenance-planning]\\\",\\\"links: [project-car-maintenance, journal-2023-06-21-car-maintenance-planning, project-c"
+  },
+  {
+   "question_id": "e493bb7c",
+   "phase": "ingest",
+   "file": "questions/e493bb7c/events/ingest_024.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/patch.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/patch.py <<'EOF'\\nimport re,io\\np='profile/profile-user-car-ownership.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-06-21\\\",\\\"updated: 2023-09-08\\\",1)\\ns=s.replace(\\\"tags: [car, vehicle, maintenance, ownership]\\\",\\\"tags: [car, vehicle, maintenance, ownership, mustang, auto-racing]\\\",1)\\ns=s.replace(\\\"links: [project-car-maintenance, journal-2023-06-21-car-maintenance-planning]\\\",\\\"links: [project-car-maintenance, journal-2023-06-21-car-maintenance-planning, project-c"
+  },
+  {
+   "question_id": "f4f1d8a4",
+   "phase": "ingest",
+   "file": "questions/f4f1d8a4/events/ingest_045.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/f.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/f.md <<'EOF'\\n---\\nid: prf-2023-05-29-private-equity-hospitality-deal-interest\\ntype: profile\\nstatus: active\\ncreated: 2023-05-29\\nupdated: 2023-05-29\\nauthor: pi\\ntags: [private-equity, hospitality, hotels, deal-tracking, finance, topics]\\nprojects: []\\npeople: []\\nlinks: [prf-2023-05-21-regional-industry-and-economy-curiosity]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"Which private equity firms has the user asked about investing in hotels/hospita"
+  },
+  {
+   "question_id": "f4f1d8a4",
+   "phase": "ingest",
+   "file": "questions/f4f1d8a4/events/ingest_045.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/f.md",
+   "args_excerpt": "{\"command\": \"cat > /tmp/f.md <<'EOF'\\n---\\nid: prf-2023-05-29-private-equity-hospitality-deal-interest\\ntype: profile\\nstatus: active\\ncreated: 2023-05-29\\nupdated: 2023-05-29\\nauthor: pi\\ntags: [private-equity, hospitality, hotels, deal-tracking, finance, topics]\\nprojects: []\\npeople: []\\nlinks: [prf-2023-05-21-regional-industry-and-economy-curiosity]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"Which private equity firms has the user asked about investing in hotels/hospita"
+  },
+  {
+   "question_id": "f9e8c073",
+   "phase": "ingest",
+   "file": "questions/f9e8c073/events/ingest_025.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"mkdir -p /tmp/x && cat > people/person-sophia.md <<'EOF'\\n---\\nid: person-sophia\\ntype: person\\nstatus: active\\ncreated: 2023-06-08\\nupdated: 2023-06-08\\nauthor: pi\\ntags: [acquaintance, music, indie, coffee-shop, recommendations]\\nprojects: []\\npeople: []\\nlinks: [open-loop-2023-06-08-sophia-band-recommendations, journal-2023-06-08-local-contacts-and-recommendations]\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"Who is Sophia, and what did she recommend?\\\"\\nconfi"
+  },
+  {
+   "question_id": "gpt4_0b2f1d21",
+   "phase": "ingest",
+   "file": "questions/gpt4_0b2f1d21/events/ingest_052.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/files.txt",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/gpt4_0b2f1d21/memory && grep -rl \\\"decision-bike-tuneup-springfield-cycleworks\\\" --include=*.md . | tee /tmp/files.txt && sed -i '' 's/decision-bike-tuneup-springfield-cycleworks/dec-2023-05-25-bike-tuneup-springfield-cycleworks/g' $(cat /tmp/files.txt) && grep -rn \\\"dec-2023-05-25-bike-tuneup\\\" --include=*.md . | head\"}"
+  },
+  {
+   "question_id": "gpt4_0b2f1d21",
+   "phase": "ingest",
+   "file": "questions/gpt4_0b2f1d21/events/ingest_052.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/files.txt",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/gpt4_0b2f1d21/memory && grep -rl \\\"decision-bike-tuneup-springfield-cycleworks\\\" --include=*.md . | tee /tmp/files.txt && sed -i '' 's/decision-bike-tuneup-springfield-cycleworks/dec-2023-05-25-bike-tuneup-springfield-cycleworks/g' $(cat /tmp/files.txt) && grep -rn \\\"dec-2023-05-25-bike-tuneup\\\" --include=*.md . | head\"}"
+  },
+  {
+   "question_id": "gpt4_2f8be40d",
+   "phase": "ingest",
+   "file": "questions/gpt4_2f8be40d/events/ingest_029.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_2f8be40d/memory\\\"; rm -f /tmp/x.md; cat > journal/journal-2023-10-15-nhl-draft-lottery-rules.md <<'EOF'\\n---\\nid: journal-2023-10-15-nhl-draft-lottery-rules\\ntype: journal\\nstatus: active\\ncreated: 2023-10-15\\nupdated: 2023-10-15\\nauthor: deepseek-flash\\ntags: [hockey, nhl, draft-lottery, league-rules, tanking, parity]\\nprojects: []\\npeople: [person-sara]\\nlinks: [person-sara, journal-2023-10-15"
+  },
+  {
+   "question_id": "gpt4_70e84552",
+   "phase": "ingest",
+   "file": "questions/gpt4_70e84552/events/ingest_039.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/mm",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_70e84552/memory\\\"; mkdir -p /tmp/mm && cat > journal/journal-2023-05-25-modern-art-museum-guided-tour.md <<'EOF'\\n---\\nid: journal-2023-05-25-modern-art-museum-guided-tour\\ntype: journal\\nstatus: active\\ncreated: 2023-05-25\\nupdated: 2023-05-25\\nauthor: deepseek\\ntags: [museums, modern-art, guided-tour, date-ideas]\\nprojects: []\\npeople: [person-rachel-museum-tour-guide]\\nlinks: [person-rachel-m"
+  },
+  {
+   "question_id": "gpt4_74aed68e",
+   "phase": "ingest",
+   "file": "questions/gpt4_74aed68e/events/ingest_027.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/emily.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_74aed68e/memory\\\" && cat > /tmp/emily.py <<'EOF'\\nEOF\\necho ok\"}"
+  },
+  {
+   "question_id": "gpt4_7abb270c",
+   "phase": "ingest",
+   "file": "questions/gpt4_7abb270c/events/ingest_013.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.py",
+   "args_excerpt": "{\"command\": \"cd \\\"$(pwd)\\\" && cat > /tmp/proj.py <<'EOF'\\nimport io,re\\np='projects/home-decor/project-home-decor.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-01-06\\\",\\\"updated: 2023-02-09\\\",1)\\ns=s.replace(\\\"tags: [home, living-room, decor, rug, plants, art, textiles]\\\",\\\"tags: [home, living-room, decor, rug, plants, art, textiles, lighting, bookshelf, essential-oils, lamps]\\\",1)\\ns=s.replace(\\\"links: [dec-2023-01-06-living-room-earthy-tones-palette, dec-2023-01-06-fiddle-leaf-fig-purchas"
+  },
+  {
+   "question_id": "gpt4_7abb270c",
+   "phase": "ingest",
+   "file": "questions/gpt4_7abb270c/events/ingest_013.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.py",
+   "args_excerpt": "{\"command\": \"cd \\\"$(pwd)\\\" && cat > /tmp/proj.py <<'EOF'\\nimport io,re\\np='projects/home-decor/project-home-decor.md'\\ns=open(p).read()\\ns=s.replace(\\\"updated: 2023-01-06\\\",\\\"updated: 2023-02-09\\\",1)\\ns=s.replace(\\\"tags: [home, living-room, decor, rug, plants, art, textiles]\\\",\\\"tags: [home, living-room, decor, rug, plants, art, textiles, lighting, bookshelf, essential-oils, lamps]\\\",1)\\ns=s.replace(\\\"links: [dec-2023-01-06-living-room-earthy-tones-palette, dec-2023-01-06-fiddle-leaf-fig-purchas"
+  },
+  {
+   "question_id": "gpt4_c27434e8",
+   "phase": "ingest",
+   "file": "questions/gpt4_c27434e8/events/ingest_037.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/idx.log",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_c27434e8/memory\\\" && python3 scripts/build_memory_index.py >/tmp/idx.log 2>&1; echo \\\"idx=$?\\\"; tail -5 /tmp/idx.log; sh scripts/memory-commit.sh -m \\\"Add vegetable garden project with slug control, cold frame, shelving and irrigation plans\\\" projects/vegetable-garden/project-vegetable-garden.md open-loops/open-2023-05-29-build-cold-frame-for-season-extension.md open-loops/open-2023-05-29-protec"
+  },
+  {
+   "question_id": "gpt4_c27434e8",
+   "phase": "ingest",
+   "file": "questions/gpt4_c27434e8/events/ingest_037.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/idx.log",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_c27434e8/memory\\\" && python3 scripts/build_memory_index.py >/tmp/idx.log 2>&1; echo \\\"idx=$?\\\"; tail -5 /tmp/idx.log; sh scripts/memory-commit.sh -m \\\"Add vegetable garden project with slug control, cold frame, shelving and irrigation plans\\\" projects/vegetable-garden/project-vegetable-garden.md open-loops/open-2023-05-29-build-cold-frame-for-season-extension.md open-loops/open-2023-05-29-protec"
+  },
+  {
+   "question_id": "gpt4_c27434e8",
+   "phase": "ingest",
+   "file": "questions/gpt4_c27434e8/events/ingest_040.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/patch.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/patch.py <<'EOF'\\nimport re\\np='projects/health-fitness/project-health-fitness.md'\\ns=open(p).read()\\ns=s.replace(\\n\\\"links: [prf-2023-05-29-homemade-healthy-snacks, open-2023-05-29-make-crackers-roasted-chickpeas-dips, dec-2023-05-29-weekend-gym-earlier, open-2023-05-29-weekend-sleep-schedule, open-2023-05-29-meal-prep-breakfast-snacks, open-2023-05-29-workout-variety-and-buddy, prf-2023-05-29-morning-water-vitamins, prf-2023-05-29-swimming-lessons-for-endurance, prf-202"
+  },
+  {
+   "question_id": "gpt4_c27434e8",
+   "phase": "ingest",
+   "file": "questions/gpt4_c27434e8/events/ingest_040.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/patch.py",
+   "args_excerpt": "{\"command\": \"cat > /tmp/patch.py <<'EOF'\\nimport re\\np='projects/health-fitness/project-health-fitness.md'\\ns=open(p).read()\\ns=s.replace(\\n\\\"links: [prf-2023-05-29-homemade-healthy-snacks, open-2023-05-29-make-crackers-roasted-chickpeas-dips, dec-2023-05-29-weekend-gym-earlier, open-2023-05-29-weekend-sleep-schedule, open-2023-05-29-meal-prep-breakfast-snacks, open-2023-05-29-workout-variety-and-buddy, prf-2023-05-29-morning-water-vitamins, prf-2023-05-29-swimming-lessons-for-endurance, prf-202"
+  },
+  {
+   "question_id": "gpt4_cd90e484",
+   "phase": "ingest",
+   "file": "questions/gpt4_cd90e484/events/ingest_038.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/prof.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_cd90e484/memory\\\" && cat > /tmp/prof.py <<'EOF'\\nEOF\\necho ok\"}"
+  },
+  {
+   "question_id": "gpt4_e05b82a6",
+   "phase": "ingest",
+   "file": "questions/gpt4_e05b82a6/events/ingest_020.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile-new.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/gpt4_e05b82a6/memory && cat > /tmp/profile-new.md <<'EOF'\\n---\\nid: profile-interest-theme-park-thrill-rides\\ntype: profile\\nstatus: active\\ncreated: 2023-11-04\\nupdated: 2023-11-04\\nauthor: pi\\ntags: [interests, theme-parks, thrill-rides, halloween, knotts-berry-farm, universal-studios]\\nprojects: []\\npeople: []\\nlinks: []\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"What kind of"
+  },
+  {
+   "question_id": "gpt4_e05b82a6",
+   "phase": "ingest",
+   "file": "questions/gpt4_e05b82a6/events/ingest_020.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/profile-new.md",
+   "args_excerpt": "{\"command\": \"cd <REPO_ROOT>/work/sandboxes/gpt4_e05b82a6/memory && cat > /tmp/profile-new.md <<'EOF'\\n---\\nid: profile-interest-theme-park-thrill-rides\\ntype: profile\\nstatus: active\\ncreated: 2023-11-04\\nupdated: 2023-11-04\\nauthor: pi\\ntags: [interests, theme-parks, thrill-rides, halloween, knotts-berry-farm, universal-studios]\\nprojects: []\\npeople: []\\nlinks: []\\ncontradicts: []\\nsupersedes: null\\nsource: chat\\nrecall_hint: \\\"What kind of"
+  },
+  {
+   "question_id": "gpt4_e061b84g",
+   "phase": "ingest",
+   "file": "questions/gpt4_e061b84g/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit_sister.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_e061b84g/memory\\\"; cat > /tmp/edit_sister.py <<'EOF'\\nimport re\\np='people/person-user-sister.md'\\ns=open(p).read()\\ns=s.replace('updated: 2023-05-24','updated: 2023-06-05')\\ns=s.replace('tags: [family, sister, gift-recipient, knitting]','tags: [family, sister, gift-recipient, knitting, reading, romance-novels]')\\ns=s.replace('links: [open-2023-05-24-sister-beanie-hat-gift, dec-2023-05-24-sister"
+  },
+  {
+   "question_id": "gpt4_e061b84g",
+   "phase": "ingest",
+   "file": "questions/gpt4_e061b84g/events/ingest_021.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/edit_sister.py",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_e061b84g/memory\\\"; cat > /tmp/edit_sister.py <<'EOF'\\nimport re\\np='people/person-user-sister.md'\\ns=open(p).read()\\ns=s.replace('updated: 2023-05-24','updated: 2023-06-05')\\ns=s.replace('tags: [family, sister, gift-recipient, knitting]','tags: [family, sister, gift-recipient, knitting, reading, romance-novels]')\\ns=s.replace('links: [open-2023-05-24-sister-beanie-hat-gift, dec-2023-05-24-sister"
+  },
+  {
+   "question_id": "gpt4_e072b769",
+   "phase": "ingest",
+   "file": "questions/gpt4_e072b769/events/ingest_038.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/x",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_e072b769/memory\\\" && git status --short && rm -rf /tmp/x 2>/dev/null; true\"}"
+  },
+  {
+   "question_id": "gpt4_e414231e",
+   "phase": "ingest",
+   "file": "questions/gpt4_e414231e/events/ingest_024.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_e414231e/memory\\\" && cat > /tmp/proj.md <<'EOF'\\n---\\nid: project-cycling-gear-and-riding\\ntype: project\\nstatus: active\\ncreated: 2023-03-15\\nupdated: 2023-03-19\\nauthor: pi-agent\\ntags: [cycling, bike-maintenance, gear, road-bike, mountain-bike]\\nprojects: [cycling]\\npeople: []\\nrepos: []\\nlinks: [profile-interest-cycling, dec-2023-03-15-shimano-ultegra-clipless-pedals, open-2023-03-15-road-bi"
+  },
+  {
+   "question_id": "gpt4_e414231e",
+   "phase": "ingest",
+   "file": "questions/gpt4_e414231e/events/ingest_024.jsonl",
+   "tool": "bash",
+   "reason": "bash absolute path outside sandbox: /tmp/proj.md",
+   "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_e414231e/memory\\\" && cat > /tmp/proj.md <<'EOF'\\n---\\nid: project-cycling-gear-and-riding\\ntype: project\\nstatus: active\\ncreated: 2023-03-15\\nupdated: 2023-03-19\\nauthor: pi-agent\\ntags: [cycling, bike-maintenance, gear, road-bike, mountain-bike]\\nprojects: [cycling]\\npeople: []\\nrepos: []\\nlinks: [profile-interest-cycling, dec-2023-03-15-shimano-ultegra-clipless-pedals, open-2023-03-15-road-bi"
+  }
+ ],
+ "scope_note": "Post-hoc heuristic audit of tool_execution_start args in event logs. It is a behavioural check, not an OS-level sandbox or proof against all leakage."
+}

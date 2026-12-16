@@ -1,0 +1,266 @@
+{
+  "updated_at": "2026-12-16T04:53:44.786755+00:00",
+  "counts_all": {
+    "with_state": 500,
+    "with_hypothesis": 500,
+    "judged": 500
+  },
+  "errors": [],
+  "splits": {
+    "smoke": {
+      "selected": 6,
+      "selection_by_type": {
+        "single-session-user": 1,
+        "single-session-preference": 1,
+        "single-session-assistant": 1,
+        "multi-session": 1,
+        "temporal-reasoning": 1,
+        "knowledge-update": 1
+      },
+      "selection_abstention": 1,
+      "with_hypothesis": 6,
+      "judged": 6,
+      "coverage_judged": 1.0,
+      "status": "complete",
+      "note": null,
+      "metrics": {
+        "n_judged": 6,
+        "correct": 5,
+        "overall_accuracy": 0.8333,
+        "task_averaged_accuracy": 0.8333,
+        "n_task_types_scored": 6,
+        "by_type": {
+          "single-session-user": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "single-session-preference": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "single-session-assistant": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "multi-session": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "temporal-reasoning": {
+            "n": 1,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "knowledge-update": {
+            "n": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          }
+        },
+        "abstention": {
+          "n": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "spent_during_stage_cny": 14.6035
+    },
+    "pilot": {
+      "selected": 20,
+      "selection_by_type": {
+        "single-session-user": 3,
+        "single-session-preference": 2,
+        "single-session-assistant": 3,
+        "multi-session": 4,
+        "temporal-reasoning": 5,
+        "knowledge-update": 3
+      },
+      "selection_abstention": 1,
+      "with_hypothesis": 20,
+      "judged": 20,
+      "coverage_judged": 1.0,
+      "status": "complete",
+      "note": null,
+      "metrics": {
+        "n_judged": 20,
+        "correct": 19,
+        "overall_accuracy": 0.95,
+        "task_averaged_accuracy": 0.9667,
+        "n_task_types_scored": 6,
+        "by_type": {
+          "single-session-user": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "single-session-preference": {
+            "n": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "single-session-assistant": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          },
+          "multi-session": {
+            "n": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "temporal-reasoning": {
+            "n": 5,
+            "correct": 4,
+            "accuracy": 0.8
+          },
+          "knowledge-update": {
+            "n": 3,
+            "correct": 3,
+            "accuracy": 1.0
+          }
+        },
+        "abstention": {
+          "n": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "spent_during_stage_cny": 23.4914
+    },
+    "full": {
+      "selected": 500,
+      "selection_by_type": {
+        "single-session-user": 70,
+        "single-session-preference": 30,
+        "single-session-assistant": 56,
+        "multi-session": 133,
+        "temporal-reasoning": 133,
+        "knowledge-update": 78
+      },
+      "selection_abstention": 30,
+      "with_hypothesis": 500,
+      "judged": 500,
+      "coverage_judged": 1.0,
+      "status": "complete",
+      "note": null,
+      "metrics": {
+        "n_judged": 500,
+        "correct": 436,
+        "overall_accuracy": 0.872,
+        "task_averaged_accuracy": 0.8907,
+        "n_task_types_scored": 6,
+        "by_type": {
+          "single-session-user": {
+            "n": 70,
+            "correct": 68,
+            "accuracy": 0.9714
+          },
+          "single-session-preference": {
+            "n": 30,
+            "correct": 30,
+            "accuracy": 1.0
+          },
+          "single-session-assistant": {
+            "n": 56,
+            "correct": 43,
+            "accuracy": 0.7679
+          },
+          "multi-session": {
+            "n": 133,
+            "correct": 105,
+            "accuracy": 0.7895
+          },
+          "temporal-reasoning": {
+            "n": 133,
+            "correct": 117,
+            "accuracy": 0.8797
+          },
+          "knowledge-update": {
+            "n": 78,
+            "correct": 73,
+            "accuracy": 0.9359
+          }
+        },
+        "abstention": {
+          "n": 30,
+          "correct": 26,
+          "accuracy": 0.8667
+        }
+      },
+      "spent_during_stage_cny": 1013.8734
+    }
+  },
+  "budget": {
+    "budget_cny": 1200.0,
+    "stop_reserve_cny": 20.0,
+    "stop_threshold_cny": 1180.0,
+    "total_cost_cny": 1129.2724,
+    "total_cost_usd_catalog": 142.846728,
+    "eval_cost_cny_excluding_setup_probes": 1125.5724,
+    "remaining_under_limit_cny": 70.7276,
+    "remaining_to_stop_threshold_cny": 50.7276,
+    "calls": 25987,
+    "by_stage": {
+      "setup_probe": {
+        "calls": 16,
+        "cost_cny": 3.7,
+        "cost_usd_catalog": 0.514187
+      },
+      "smoke:ingest": {
+        "calls": 282,
+        "cost_cny": 10.1361,
+        "cost_usd_catalog": 1.517416
+      },
+      "smoke:answer": {
+        "calls": 6,
+        "cost_cny": 0.0664,
+        "cost_usd_catalog": 0.009944
+      },
+      "smoke:judge": {
+        "calls": 14,
+        "cost_cny": 4.401,
+        "cost_usd_catalog": 0.611405
+      },
+      "pilot:ingest": {
+        "calls": 666,
+        "cost_cny": 23.2792,
+        "cost_usd_catalog": 3.484989
+      },
+      "pilot:answer": {
+        "calls": 14,
+        "cost_cny": 0.1766,
+        "cost_usd_catalog": 0.026438
+      },
+      "pilot:judge": {
+        "calls": 14,
+        "cost_cny": 0.0357,
+        "cost_usd_catalog": 0.00534
+      },
+      "full:ingest": {
+        "calls": 23877,
+        "cost_cny": 1004.8702,
+        "cost_usd_catalog": 125.271217
+      },
+      "full:answer": {
+        "calls": 497,
+        "cost_cny": 7.5119,
+        "cost_usd_catalog": 0.959665
+      },
+      "full:judge": {
+        "calls": 497,
+        "cost_cny": 1.4913,
+        "cost_usd_catalog": 0.22333
+      },
+      "judge_audit:claude": {
+        "calls": 104,
+        "cost_cny": 73.6041,
+        "cost_usd_catalog": 10.222797
+      }
+    },
+    "cost_basis": "Volcengine Ark official CNY list prices × provider-reported tokens (DeepSeek V4.1 Flash peak/off-peak by Beijing completion time; GLM-5.4 flat); legacy modelsell Claude uses pi USD catalog cost × 7.2. Not a Volcengine invoice; cache storage/storage fees and discounts are not included."
+  }
+}
