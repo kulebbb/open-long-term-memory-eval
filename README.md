@@ -62,7 +62,7 @@
 | 对象 | 版本 / 标识 |
 |---|---|
 | open-long-term-memory（评测提交） | `c6d6e4bc24e26c3680483c1929cca6e6a0d2f7b5` |
-| open-long-term-memory（当前 submodule pin） | `9257f57f02b2c42f260f1f35d561828e82dbd056`（Apache-2.0；相对评测提交仅许可证/README 变更） |
+| open-long-term-memory（当前 submodule pin） | `9257f57f02b2c42f260f1f35d561828e82dbd056`（Apache-2.0；相对评测提交仅许可证与文档变更，无代码变更） |
 | LongMemEval | `9e0b455f4ef0e2ab8f2e582289761153549043fc` |
 | 数据 | `longmemeval_s_cleaned.json`，SHA-256 `d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`（500 题） |
 | pi | `1.10.0`（`@earendil-works/pi-coding-agent`） |
