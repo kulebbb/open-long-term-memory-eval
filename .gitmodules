@@ -1,0 +1,6 @@
+[submodule "third_party/open-long-term-memory"]
+	path = third_party/open-long-term-memory
+	url = https://github.com/kulebbb/open-long-term-memory.git
+[submodule "third_party/LongMemEval"]
+	path = third_party/LongMemEval
+	url = https://github.com/xiaowu0162/LongMemEval.git
