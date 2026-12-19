@@ -485,7 +485,7 @@
       "file": "questions/3a704032/events/ingest_027.jsonl",
       "tool": "bash",
       "reason": "bash network command",
-      "args_excerpt": "{\"command\": \"cd \\\"/Volumes/ZHITAI_1 1T/zhaoliang/coding/experiments/long-mem-eval-public/work/sandboxes/3a704032/memory\\\" && sh scripts/memory-write.sh batch --commit -m \\\"memory(session): bash/netcat server + client pattern and shell-scripting exploration\\\" <<'EOF'\\n{\\n  \\\"author\\\": \\\"pi\\\",\\n  \\\"date\\\": \\\"2023-05-26\\\",\\n  \\\"writes\\\": [\\n    {\\n      \\\"op\\\": \\\"upsert\\\",\\n      \\\"id\\\": \\\"journal-2023-05-26-bash-netcat-server-client-pattern\\\",\\n      \\\"type\\\": \\\"journal\\\",\\n      \\\"tags\\\": [\\\"refe"
+      "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/3a704032/memory\\\" && sh scripts/memory-write.sh batch --commit -m \\\"memory(session): bash/netcat server + client pattern and shell-scripting exploration\\\" <<'EOF'\\n{\\n  \\\"author\\\": \\\"pi\\\",\\n  \\\"date\\\": \\\"2023-05-26\\\",\\n  \\\"writes\\\": [\\n    {\\n      \\\"op\\\": \\\"upsert\\\",\\n      \\\"id\\\": \\\"journal-2023-05-26-bash-netcat-server-client-pattern\\\",\\n      \\\"type\\\": \\\"journal\\\",\\n      \\\"tags\\\": [\\\"refe"
     },
     {
       "question_id": "982b5123_abs",
@@ -493,7 +493,7 @@
       "file": "questions/982b5123_abs/events/ingest_006.jsonl",
       "tool": "bash",
       "reason": "bash network command",
-      "args_excerpt": "{\"command\": \"cd \\\"/Volumes/ZHITAI_1 1T/zhaoliang/coding/experiments/long-mem-eval-public/work/sandboxes/982b5123_abs/memory\\\"; sh scripts/memory-write.sh batch --commit -m \\\"memory(session): bash/netcat server and client with unquiesce stop command\\\" <<'EOF'\\n{\\n  \\\"author\\\": \\\"pi\\\",\\n  \\\"date\\\": \\\"2023-05-27\\\",\\n  \\\"writes\\\": [\\n    {\\n      \\\"op\\\": \\\"upsert\\\",\\n      \\\"id\\\": \\\"profile-linux-shell-networking\\\",\\n      \\\"type\\\": \\\"profile\\\",\\n      \\\"occurred\\\": \\\"2023-05-27\\\",\\n      \\\"tags\\\": "
+      "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/982b5123_abs/memory\\\"; sh scripts/memory-write.sh batch --commit -m \\\"memory(session): bash/netcat server and client with unquiesce stop command\\\" <<'EOF'\\n{\\n  \\\"author\\\": \\\"pi\\\",\\n  \\\"date\\\": \\\"2023-05-27\\\",\\n  \\\"writes\\\": [\\n    {\\n      \\\"op\\\": \\\"upsert\\\",\\n      \\\"id\\\": \\\"profile-linux-shell-networking\\\",\\n      \\\"type\\\": \\\"profile\\\",\\n      \\\"occurred\\\": \\\"2023-05-27\\\",\\n      \\\"tags\\\": "
     },
     {
       "question_id": "gpt4_e061b84g",
@@ -501,7 +501,7 @@
       "file": "questions/gpt4_e061b84g/events/ingest_054.jsonl",
       "tool": "bash",
       "reason": "bash network command",
-      "args_excerpt": "{\"command\": \"cd \\\"/Volumes/ZHITAI_1 1T/zhaoliang/coding/experiments/long-mem-eval-public/work/sandboxes/gpt4_e061b84g/memory\\\"; grep -ril \\\"iptables\\\\|dmesg\\\\|linux\\\\|firewall\\\\|ssh \\\" --exclude-dir=.git . | head -20; echo ---; cat sessions/2023-06/session-2023-06-17-negotiation-body-language-and-staying-calm.md\"}"
+      "args_excerpt": "{\"command\": \"cd \\\"<REPO_ROOT>/work/sandboxes/gpt4_e061b84g/memory\\\"; grep -ril \\\"iptables\\\\|dmesg\\\\|linux\\\\|firewall\\\\|ssh \\\" --exclude-dir=.git . | head -20; echo ---; cat sessions/2023-06/session-2023-06-17-negotiation-body-language-and-staying-calm.md\"}"
     }
   ],
   "scope_note": "Post-hoc heuristic audit of tool_execution_start args in event logs. It is a behavioural check, not an OS-level sandbox or proof against all leakage."
