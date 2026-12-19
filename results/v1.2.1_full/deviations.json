@@ -1,0 +1,36 @@
+{
+  "deviations": [
+    {
+      "type": "content_filter_skipped_session",
+      "question_id": "001be529",
+      "session_index": 33,
+      "session_id": "sharegpt_PKXxlMF_0",
+      "session_date": "2023/05/26 (Fri) 16:01",
+      "attempts": 2,
+      "error": "Provider finish_reason: content_filter",
+      "is_evidence_session": false,
+      "evidence_session_ids": [
+        "answer_530960c1"
+      ],
+      "scope": "Identical to the v1.0 baseline deviation (1 of 23,867 haystack sessions = 0.004%). Skipped after 2 identical content_filter errors; remaining 50 sessions ingested, answered, and scored (label=True)."
+    },
+    {
+      "type": "transient_empty_reply_resumed",
+      "count": 2,
+      "question_ids": [
+        "58470ed2",
+        "6222b6eb"
+      ],
+      "error": "Volcengine Ark empty reply (reasoning tokens emitted with no text or tool call)",
+      "remediation": "Resumed cleanly from saved ingest checkpoint (ingest_next=8 and ingest_next=4) without duplicating prior sessions; both completed and scored (label=True)."
+    },
+    {
+      "type": "audit_heuristic_false_positives",
+      "count": 3,
+      "real_violations": 0,
+      "guard_blocked_calls": 1737,
+      "detail": "audit_leakage.py scanned 24,367 event files (195,768 tool calls) with 0 out-of-sandbox paths, 0 /tmp warnings, 0 forbidden tokens, and 0 answer-phase mutations. Three heuristic network_command flags were manually verified as 100% false positives: (1) 3a704032 ingest_027.jsonl and (2) 982b5123_abs ingest_006.jsonl contain netcat/nc discussion text inside `memory-write.sh batch <<'EOF'` JSON heredocs (audit_leakage.py line 164 runs NETWORK_CMD against raw `cmd` instead of stripped `skeleton`); (3) gpt4_e061b84g ingest_054.jsonl runs `grep -ril \"iptables\\|dmesg\\|linux\\|firewall\\|ssh \"` where regex alternation `\\|ssh ` matched pipe+ssh."
+    }
+  ],
+  "final_result_used": "open-long-term-memory v1.2.1 (03157e7): 455/500 = 91.0%, task average 92.92%, abstention 25/30 = 83.33%; total cost ¥888.24 (100% off-peak Volcengine DeepSeek + flat GLM-5.4); 0 real leakage/out-of-sandbox violations."
+}

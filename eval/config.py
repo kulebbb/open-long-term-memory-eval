@@ -14,7 +14,7 @@ DATA_URL = (
     "resolve/main/longmemeval_s_cleaned.json"
 )
 
-UPSTREAM_COMMIT = "c6d6e4bc24e26c3680483c1929cca6e6a0d2f7b5"
+UPSTREAM_COMMIT = "03157e7c8881a89f6ee919b01322dbdc00aa05ee"
 LONGMEMEVAL_COMMIT = "9e0b455f4ef0e2ab8f2e582289761153549043fc"
 
 SYSTEM_MODEL = "volcengine/deepseek-v4-1-flash-261017"
@@ -25,8 +25,8 @@ PROVIDER = "magpie"
 THINKING = "high"
 PI_TOOLS = "read,bash,edit,write"
 
-# User-approved budget increase (2026-12-16) to complete the full 500.
-BUDGET_CNY = 1200.0
+# Full 500-question evaluation of open-long-term-memory v1.2.1 (stop at ¥980).
+BUDGET_CNY = 1000.0
 # Only used for legacy/non-Volcengine USD-catalog calls (the old Claude judge
 # and probes from 2026-12-15). Volcengine calls are priced in official CNY.
 USD_CNY_RATE = 7.2
@@ -46,7 +46,7 @@ PI_HOME = WORK_DIR / "pi-home"
 TEMPLATE_DIR = WORK_DIR / "memory-template"
 SANDBOX_ROOT = WORK_DIR / "sandboxes"
 LOG_DIR = WORK_DIR / "logs"
-RESULTS_DIR = ROOT / "results"
+RESULTS_DIR = ROOT / "results" / "v1.2.1_full"
 PROMPTS_DIR = ROOT / "prompts"
 
 INGEST_PROMPT = PROMPTS_DIR / "ingest_system.md"

@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v1.2.1 全量评测报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   汇报文档设计系统 · 固定 token —— 不改值，只消费
+   亮色 = 纸面感暖白 + 墨色三级；五组功能色各带 wash 淡底
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+  --ink: #15171C; --ink-soft: #4A505E; --ink-faint: #838B9C;
+  --paper: #FBFAF9; --surface: #FFFFFF;
+  --line: #E4E2DE; --line-soft: #EFEEEB;
+  --blue: #2E63D8; --blue-wash: #EDF2FE;       /* 信息 / 白话块 / 主强调 */
+  --violet: #7343C9; --violet-wash: #F2ECFC;   /* 次分类（与蓝并列的第二类目） */
+  --green: #1B8656; --green-wash: #E8F5EE;     /* 成功 / 通过 / 推荐 */
+  --amber: #A8690C; --amber-wash: #FBF1E0;     /* 警示 / 待办 / 待裁决 */
+  --red: #B03A2E; --red-wash: #FBEAE7;         /* 风险 / 否决 / 失败 */
+  --code-bg: #F4F3F0;
+  --f-display: "Noto Serif SC", "Songti SC", serif;
+  --f-body: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+/* 暗色三态：系统偏好（未显式选亮时）+ 显式 data-theme 切换双向覆盖 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #ECEAE6; --ink-soft: #A8AEBC; --ink-faint: #6E7688;
+    --paper: #101216; --surface: #171A20;
+    --line: #282C35; --line-soft: #21252C;
+    --blue: #7BA3F5; --blue-wash: #17203A;
+    --violet: #B48CF0; --violet-wash: #221836;
+    --green: #4CC08A; --green-wash: #10281E;
+    --amber: #DFA64A; --amber-wash: #2A2013;
+    --red: #E58579; --red-wash: #33201C;
+    --code-bg: #1C2027;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ECEAE6; --ink-soft: #A8AEBC; --ink-faint: #6E7688;
+  --paper: #101216; --surface: #171A20;
+  --line: #282C35; --line-soft: #21252C;
+  --blue: #7BA3F5; --blue-wash: #17203A;
+  --violet: #B48CF0; --violet-wash: #221836;
+  --green: #4CC08A; --green-wash: #10281E;
+  --amber: #DFA64A; --amber-wash: #2A2013;
+  --red: #E58579; --red-wash: #33201C;
+  --code-bg: #1C2027;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-weight: 400;
+  font-size: 15.5px; line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 860px; margin: 0 auto; padding: 64px 28px 110px;
+  display: flex; flex-direction: column; gap: 54px;
+}
+
+/* ── 头部三件套：眉题 → 衬线大标题 → 导语 + 胶囊行 ── */
+.masthead { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 11.5px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint);
+}
+h1 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(30px, 4.8vw, 44px); line-height: 1.28;
+  letter-spacing: -.01em; margin: 0; text-wrap: balance;
+}
+.lede { font-size: 16.5px; color: var(--ink-soft); max-width: 62ch; margin: 0; line-height: 1.8; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 10px; padding-top: 4px; }
+.tag {
+  font-family: var(--f-mono); font-size: 12px; padding: 4px 10px;
+  border-radius: 3px; background: var(--code-bg); color: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+}
+.tag.ok { background: var(--green-wash); color: var(--green); border-color: transparent; }
+.tag.warn { background: var(--amber-wash); color: var(--amber); border-color: transparent; }
+.tag.bad { background: var(--red-wash); color: var(--red); border-color: transparent; }
+
+/* ── 章节：中文序数标题 + 粗黑下边线 ── */
+section { display: flex; flex-direction: column; gap: 20px; }
+h2 {
+  font-family: var(--f-display); font-weight: 700; font-size: 22px;
+  line-height: 1.4; margin: 0; padding-bottom: 11px;
+  border-bottom: 2px solid var(--ink); letter-spacing: -.005em;
+}
+h3 { font-family: var(--f-body); font-weight: 700; font-size: 15.5px; margin: 0; color: var(--ink); }
+p { margin: 0; max-width: 68ch; }
+.dim { color: var(--ink-soft); }
+
+/* ── 卡片与两栏 ── */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+
+/* ── 白话解释块：专业内容旁必配 ── */
+.plain {
+  background: var(--blue-wash); border-left: 3px solid var(--blue);
+  border-radius: 0 5px 5px 0; padding: 15px 20px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.plain-label {
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--blue); font-weight: 600;
+}
+.plain p { font-size: 14.5px; line-height: 1.8; }
+
+/* ── 图框与媒体：SVG 示意图 / 图片 / 视频 / 音频 ── */
+figure { margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.figbox {
+  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 24px 18px; overflow-x: auto;
+}
+.figbox > svg { display: block; margin: 0 auto; min-width: 560px; }
+figcaption { font-size: 12.5px; color: var(--ink-faint); font-family: var(--f-mono); text-align: center; }
+svg text { font-family: "Noto Sans SC", sans-serif; }
+
+.wrap img { max-width: 100%; height: auto; }
+.mediabox {
+  position: relative;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px; overflow: hidden;
+}
+.mediabox img, .mediabox video {
+  display: block; width: 100%; height: auto; max-height: 540px;
+  object-fit: contain; border-radius: 4px; background: var(--code-bg);
+}
+.mediabox video { max-height: 560px; }
+.audiobox {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 15px 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.audiobox-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px 14px; flex-wrap: wrap;
+}
+.audiobox-title { font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.audiobox-meta { font-family: var(--f-mono); font-size: 12px; color: var(--ink-faint); }
+.audiobox audio { display: block; width: 100%; height: 40px; }
+
+/* ── 媒体放大入口与灯箱（原生 dialog，JS 激活后生效，无 JS 时平滑降级） ── */
+[data-zoom-ready] .zoomable-img { cursor: zoom-in; }
+[data-zoom-ready] .figbox > svg { cursor: zoom-in; }
+.zoom-pill {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  font-family: var(--f-mono); font-size: 11.5px; line-height: 1.3;
+  cursor: pointer; opacity: .88; transition: opacity .15s, border-color .15s, color .15s;
+}
+.zoom-pill:hover, .zoom-pill:focus-visible { opacity: 1; border-color: var(--blue); color: var(--blue); }
+.zoom-pill svg { width: 13px; height: 13px; min-width: 0; flex-shrink: 0; }
+
+dialog.lb {
+  margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+  width: min(94vw, 1360px); max-width: 94vw; max-height: 92vh;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .38);
+  overflow: hidden;
+}
+dialog.lb[open] { display: flex; flex-direction: column; }
+dialog.lb:modal { overscroll-behavior: contain; }
+dialog.lb::backdrop {
+  background: rgba(12, 14, 18, .78); backdrop-filter: blur(4px);
+  overflow: hidden; overscroll-behavior: contain;
+}
+.lb-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  background: var(--surface); flex-shrink: 0;
+}
+.lb-info {
+  font-family: var(--f-mono); font-size: 12px; color: var(--ink-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.lb-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.lb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 30px; height: 30px; padding: 0 9px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--code-bg); color: var(--ink);
+  font-family: var(--f-mono); font-size: 12px; cursor: pointer;
+}
+.lb-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.lb-btn:disabled { opacity: .35; cursor: not-allowed; }
+.lb-btn[hidden] { display: none; }
+.lb-stage {
+  flex: 1 1 auto; min-height: 240px; max-height: calc(92vh - 96px);
+  overflow: auto; overscroll-behavior: contain; padding: 18px; background: var(--paper);
+  display: grid; place-items: center;
+}
+.lb-stage.is-zoomed { place-items: start center; cursor: grab; }
+.lb-stage.is-dragging { cursor: grabbing; user-select: none; }
+.lb-stage img {
+  display: block; max-width: 100%; max-height: calc(92vh - 136px);
+  width: auto; height: auto; object-fit: contain; border-radius: 4px;
+  cursor: zoom-in;
+}
+.lb-stage.is-zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+.lb-stage svg {
+  display: block; width: min(88vw, 1240px); max-width: 100%;
+  height: auto; max-height: calc(92vh - 136px); cursor: zoom-in;
+}
+.lb-stage.is-zoomed svg { max-width: none; max-height: none; cursor: zoom-out; }
+.lb-stage video {
+  display: block; width: 100%; max-width: 100%; max-height: calc(92vh - 136px);
+  height: auto; border-radius: 4px; background: #000;
+}
+.lb-cap {
+  padding: 9px 16px; border-top: 1px solid var(--line);
+  font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-soft);
+  text-align: center; background: var(--surface); flex-shrink: 0;
+}
+.lb-cap:empty { display: none; }
+
+/* ── 数据表：横滚容器 + 等宽大写表头 ── */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 10px 15px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint); font-weight: 600;
+  background: var(--code-bg); white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+code {
+  font-family: var(--f-mono); font-size: .88em;
+  background: var(--code-bg); padding: 2px 6px; border-radius: 3px; color: var(--ink);
+}
+
+/* ── 结构树：目录层级 + 双列对齐说明 ── */
+.tree {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden;
+}
+.tree-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  padding: 9px 16px; background: var(--code-bg); border-bottom: 1px solid var(--line-soft);
+  font-family: var(--f-mono); font-size: 11.5px; color: var(--ink-faint);
+}
+.tree-legend b { font-weight: 600; margin-right: 3px; }
+.tree-body {
+  display: grid; grid-template-columns: max-content;
+  column-gap: 24px; row-gap: 3px; align-items: baseline;
+  padding: 14px 18px; overflow-x: auto;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.75;
+}
+.tree-body:has(.tree-note) { grid-template-columns: max-content minmax(160px, 1fr); }
+.tree-row { display: contents; }
+.tree-path { grid-column: 1; white-space: pre; color: var(--ink); }
+.tree-note { grid-column: 2; font-family: var(--f-body); font-size: 13px; color: var(--ink-soft); }
+.tree .add { color: var(--green); font-weight: 600; }
+.tree .mod { color: var(--amber); font-weight: 600; }
+.tree .del { color: var(--red); font-weight: 600; }
+.tree .keep { color: var(--ink-faint); }
+
+/* ── 状态点（表格/清单行首） ── */
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+.dot.g { background: var(--green); }
+.dot.a { background: var(--amber); }
+.dot.r { background: var(--red); }
+
+/* ── 清单与步骤 ── */
+ul.clean { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+ul.clean li { padding-left: 20px; position: relative; max-width: 68ch; }
+ul.clean li::before {
+  content: ""; position: absolute; left: 2px; top: 12px;
+  width: 6px; height: 1.5px; background: var(--ink-faint);
+}
+ol.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; }
+ol.steps li { max-width: 66ch; padding-left: 4px; }
+ol.steps li::marker { font-family: var(--f-mono); font-size: 13px; color: var(--ink-faint); }
+
+/* ── 待办 / 裁决卡 ── */
+.pending {
+  background: var(--amber-wash); border-radius: 6px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pending h3 { color: var(--amber); }
+.verdict { border-radius: 6px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.verdict.good { background: var(--green-wash); }
+.verdict.good h3 { color: var(--green); }
+.verdict.bad { background: var(--red-wash); }
+.verdict.bad h3 { color: var(--red); }
+
+/* ── 大数字统计条 ── */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+  border-radius: 6px; overflow: hidden;
+}
+.stat { background: var(--surface); padding: 18px 16px; display: flex; flex-direction: column; gap: 3px; }
+.stat b {
+  font-family: var(--f-mono); font-size: 25px; font-weight: 600;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.2;
+}
+.stat span { font-size: 12px; color: var(--ink-faint); }
+
+footer {
+  border-top: 1px solid var(--line); padding-top: 20px;
+  font-size: 13px; color: var(--ink-faint); font-family: var(--f-mono);
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">open-long-term-memory · LongMemEval-S 500 题全量同口径 A/B 评测 · 2026-12-19</div>
+  <h1>v1.2.1 全量突破 91.0%：净提分 +19 题、统计显著、实付降 15.2%</h1>
+  <p class="lede">
+    在完全冻结模型、提示词与裁判口径的前提下，<code>open-long-term-memory v1.2.1</code>（<code>03157e7</code>，含 PR #8–#12）在 LongMemEval-S 全部 500 题上取得 <strong>455/500（91.0%）</strong>，较 v1.0 基线（<code>c6d6e4b</code>，436/500 = 87.2%）净增 <strong>+19 题 / +3.80 个百分点</strong>（McNemar 精确检验 <code>p = 0.0110</code>）。这份报告用于帮助你直接决定：是否将本轮评测产物合入 <code>main</code> 对外发布，以及下一版本 v1.3 的优先攻坚方向。
+  </p>
+  <div class="meta-row">
+    <span class="tag ok">455 / 500 · 91.0% (+3.80pp)</span>
+    <span class="tag ok">McNemar p = 0.0110</span>
+    <span class="tag ok">0 真实越界违规</span>
+    <span class="tag">¥888.24 全空闲实付</span>
+    <span class="tag">DeepSeek V4.1 Flash + GLM-5.4</span>
+    <span class="tag warn">待拍板：合入 main / 公开</span>
+  </div>
+</header>
+
+<section>
+  <h2>一、核心结论与全量总览</h2>
+
+  <div class="stats">
+    <div class="stat"><b>91.0%</b><span>总体准确率 (455/500)</span></div>
+    <div class="stat"><b>+3.80pp</b><span>较 v1.0 净增 +19 题</span></div>
+    <div class="stat"><b>92.92%</b><span>任务平均 (+3.84pp)</span></div>
+    <div class="stat"><b>92.24%</b><span>batch 框架一次成功率</span></div>
+    <div class="stat"><b>¥888.24</b><span>500 题总支出 (预算 ¥1,000)</span></div>
+  </div>
+
+  <p>
+    本次全量评测在周六空闲半价时段连续跑通全部 500 题（23,867 段历史会话），无任何模型、提示词或裁判漂移。核心结论有三点：第一，<strong>准确率跃过 90% 门槛且具备统计显著性</strong>（35 题错→对、16 题对→错，双侧精确 <code>p = 0.0110</code>），其中 <code>single-session-assistant</code> 暴涨 <strong>+16.07 pp</strong>（76.79% → 92.86%）；第二，<strong>提分因果链路清晰锁定在新检索架构</strong>——净增 +19 题中有 18 题（94.7%）集中来自调用了 <code>memory-ctx.sh query</code> 的 200 题子集（该子集暴涨 +9.00 pp，<code>p = 0.00053</code>）；第三，<strong>PR #12（v1.2.1）补丁立竿见影</strong>，<code>batch</code> 扣除沙箱拦截后框架一次成功率从 v1.2 阶段 40 题的 76.7% 飙升至全量 <strong>92.24%</strong>，单会话写入平均耗时反降 4.8%，用全空闲等单价 +5.0% 的边际投入（每题多花 ¥0.085）换来了 19,493 份结构化冷归档与 +3.80 pp 的全量提分。
+  </p>
+
+  <div class="plain">
+    <div class="plain-label">McNemar 检验 p = 0.0110 · 这个数字有多硬？</div>
+    <p>
+      把同一套 500 道考题先后交给 v1.0 和 v1.2.1 做，两版都对或都错的题目互相抵消，真正分胜负的是 51 道「结果发生变化」的题：其中 v1.2.1 <strong>赢了 35 题、输了 16 题</strong>。如果两个版本其实水平一样、全靠运气波动，出现「35 比 16」这么悬殊胜负的概率只有 <strong>1.1%</strong>（远低于统计学常用的 5% 门槛），说明这次提分是实打实的架构进步，不是刷脸碰运气。
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>二、分题型准确率、同题配对矩阵与因果归因</h2>
+  <p>
+    v1.2.1 在原本最薄弱的三个题型上全部实现正向拉升：<code>single-session-assistant</code>（回忆助手曾经给出的列表、代码示例与建议）飙升 +16.07 pp，<code>temporal-reasoning</code>（时间跨度与先后顺序）提升 +4.51 pp，<code>multi-session</code>（跨会话汇总）提升 +3.76 pp；原本已经接近满分的 <code>single-session-user</code>（97.14%）与 <code>single-session-preference</code>（100.0%）一题未丢、稳如磐石；<code>knowledge-update</code>（-1 题）与拒答子集 <code>_abs</code>（-1 题）均处于无统计差异的正常波动范围（<code>p = 1.0</code>）。
+  </p>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 740 328" width="740" height="328" role="img" aria-label="v1.0 与 v1.2.1 各题型准确率对比柱状图">
+        <!-- Legend (top-left band, well clear of top-right zoom pill) -->
+        <g font-size="11.5">
+          <rect x="70" y="6" width="12" height="12" rx="2" fill="var(--line)"/>
+          <text x="88" y="16" fill="var(--ink-soft)">v1.0 基线 (c6d6e4b)</text>
+          <rect x="226" y="6" width="12" height="12" rx="2" fill="var(--blue)"/>
+          <text x="244" y="16" fill="var(--ink)">v1.2.1 (03157e7)</text>
+        </g>
+        <g transform="translate(0, 18)">
+        <!-- Grid lines -->
+        <g stroke="var(--line-soft)" stroke-width="1">
+          <line x1="70" y1="36" x2="716" y2="36"/>
+          <line x1="70" y1="80" x2="716" y2="80"/>
+          <line x1="70" y1="124" x2="716" y2="124"/>
+          <line x1="70" y1="168" x2="716" y2="168"/>
+          <line x1="70" y1="212" x2="716" y2="212"/>
+        </g>
+        <line x1="70" y1="256" x2="716" y2="256" stroke="var(--line)" stroke-width="1.4"/>
+        <!-- Y-axis labels (60% to 100%, 40% range = 220px, 5.5px per 1%) -->
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-faint)" text-anchor="end">
+          <text x="60" y="40">100%</text>
+          <text x="60" y="84">92%</text>
+          <text x="60" y="128">84%</text>
+          <text x="60" y="172">76%</text>
+          <text x="60" y="216">68%</text>
+          <text x="60" y="260">60%</text>
+        </g>
+
+        <!-- Bars: y = 256 - (acc - 60) * 5.5 -->
+        <!-- 1. Overall: 87.2% (y=106.4, h=149.6) vs 91.0% (y=85.5, h=170.5) -->
+        <g>
+          <rect x="86" y="106.4" width="26" height="149.6" rx="2" fill="var(--line)"/>
+          <rect x="115" y="85.5" width="26" height="170.5" rx="2" fill="var(--green)"/>
+          <text x="99" y="100" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">87.2</text>
+          <text x="128" y="79" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--green)">91.0</text>
+          <text x="113" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">全量总计</text>
+          <text x="113" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--green)">+3.80pp</text>
+        </g>
+        <!-- 2. SS-Assistant: 76.79% (y=163.7, h=92.3) vs 92.86% (y=75.3, h=180.7) -->
+        <g>
+          <rect x="176" y="163.7" width="26" height="92.3" rx="2" fill="var(--line)"/>
+          <rect x="205" y="75.3" width="26" height="180.7" rx="2" fill="var(--green)"/>
+          <text x="189" y="157" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">76.8</text>
+          <text x="218" y="69" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--green)">92.9</text>
+          <text x="203" y="274" text-anchor="middle" font-size="11" fill="var(--ink)">单轮·助手</text>
+          <text x="203" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--green)">+16.07pp</text>
+        </g>
+        <!-- 3. Temporal: 87.97% (y=102.2, h=153.8) vs 92.48% (y=77.4, h=178.6) -->
+        <g>
+          <rect x="266" y="102.2" width="26" height="153.8" rx="2" fill="var(--line)"/>
+          <rect x="295" y="77.4" width="26" height="178.6" rx="2" fill="var(--blue)"/>
+          <text x="279" y="96" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">88.0</text>
+          <text x="308" y="71" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--blue)">92.5</text>
+          <text x="293" y="274" text-anchor="middle" font-size="11" fill="var(--ink)">时间推理</text>
+          <text x="293" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--blue)">+4.51pp</text>
+        </g>
+        <!-- 4. Multi-session: 78.95% (y=151.8, h=104.2) vs 82.71% (y=131.1, h=124.9) -->
+        <g>
+          <rect x="356" y="151.8" width="26" height="104.2" rx="2" fill="var(--line)"/>
+          <rect x="385" y="131.1" width="26" height="124.9" rx="2" fill="var(--blue)"/>
+          <text x="369" y="145" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">79.0</text>
+          <text x="398" y="125" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--blue)">82.7</text>
+          <text x="383" y="274" text-anchor="middle" font-size="11" fill="var(--ink)">跨会话汇总</text>
+          <text x="383" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--blue)">+3.76pp</text>
+        </g>
+        <!-- 5. SS-User: 97.14% (y=51.7) vs 97.14% (y=51.7) -->
+        <g>
+          <rect x="446" y="51.7" width="26" height="204.3" rx="2" fill="var(--line)"/>
+          <rect x="475" y="51.7" width="26" height="204.3" rx="2" fill="var(--blue)"/>
+          <text x="459" y="45" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">97.1</text>
+          <text x="488" y="45" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--blue)">97.1</text>
+          <text x="473" y="274" text-anchor="middle" font-size="11" fill="var(--ink)">单轮·用户</text>
+          <text x="473" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">0.00pp</text>
+        </g>
+        <!-- 6. SS-Pref: 100% (y=36) vs 100% (y=36) -->
+        <g>
+          <rect x="536" y="36" width="26" height="220" rx="2" fill="var(--line)"/>
+          <rect x="565" y="36" width="26" height="220" rx="2" fill="var(--blue)"/>
+          <text x="549" y="30" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">100</text>
+          <text x="578" y="30" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--blue)">100</text>
+          <text x="563" y="274" text-anchor="middle" font-size="11" fill="var(--ink)">单轮·偏好</text>
+          <text x="563" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">0.00pp</text>
+        </g>
+        <!-- 7. Knowledge-Update: 93.59% (y=71.3) vs 92.31% (y=78.3) -->
+        <g>
+          <rect x="626" y="71.3" width="26" height="184.7" rx="2" fill="var(--line)"/>
+          <rect x="655" y="78.3" width="26" height="177.7" rx="2" fill="var(--amber)"/>
+          <text x="639" y="65" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink-faint)">93.6</text>
+          <text x="668" y="72" text-anchor="middle" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="var(--amber)">92.3</text>
+          <text x="653" y="274" text-anchor="middle" font-size="11" fill="var(--ink)">知识更新</text>
+          <text x="653" y="290" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--amber)">-1.28pp</text>
+        </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption>图 1：LongMemEval-S 500 题分题型准确率对比（纵轴起点 60%，绿色高亮为统计显著跃升项；点击可放大）</figcaption>
+  </figure>
+
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>评测维度</th>
+          <th>题数</th>
+          <th>v1.0</th>
+          <th>v1.2.1</th>
+          <th>差值</th>
+          <th>进/退 (净)</th>
+          <th>p 值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot g"></span><strong>全量总体 (Overall)</strong></td>
+          <td class="num">500</td>
+          <td class="num">436 (87.2%)</td>
+          <td class="num"><strong>455 (91.0%)</strong></td>
+          <td class="num"><strong>+3.80pp</strong></td>
+          <td class="num">+35/-16 (+19)</td>
+          <td class="num"><strong>0.0110</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><strong>任务平均 (Task-Avg)</strong></td>
+          <td class="num">6 类</td>
+          <td class="num">89.07%</td>
+          <td class="num"><strong>92.92%</strong></td>
+          <td class="num"><strong>+3.84pp</strong></td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><code>single-session-assistant</code></td>
+          <td class="num">56</td>
+          <td class="num">43 (76.8%)</td>
+          <td class="num"><strong>52 (92.9%)</strong></td>
+          <td class="num"><strong>+16.07pp</strong></td>
+          <td class="num">+11/-2 (+9)</td>
+          <td class="num"><strong>0.0225</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><code>temporal-reasoning</code></td>
+          <td class="num">133</td>
+          <td class="num">117 (88.0%)</td>
+          <td class="num"><strong>123 (92.5%)</strong></td>
+          <td class="num">+4.51pp</td>
+          <td class="num">+10/-4 (+6)</td>
+          <td class="num">0.1796</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><code>multi-session</code></td>
+          <td class="num">133</td>
+          <td class="num">105 (79.0%)</td>
+          <td class="num"><strong>110 (82.7%)</strong></td>
+          <td class="num">+3.76pp</td>
+          <td class="num">+10/-5 (+5)</td>
+          <td class="num">0.3018</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><code>single-session-user</code></td>
+          <td class="num">70</td>
+          <td class="num">68 (97.1%)</td>
+          <td class="num">68 (97.1%)</td>
+          <td class="num">0.00pp</td>
+          <td class="num">+0/-0 (0)</td>
+          <td class="num">1.0000</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><code>single-session-preference</code></td>
+          <td class="num">30</td>
+          <td class="num">30 (100%)</td>
+          <td class="num">30 (100%)</td>
+          <td class="num">0.00pp</td>
+          <td class="num">+0/-0 (0)</td>
+          <td class="num">1.0000</td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span><code>knowledge-update</code></td>
+          <td class="num">78</td>
+          <td class="num">73 (93.6%)</td>
+          <td class="num">72 (92.3%)</td>
+          <td class="num">-1.28pp</td>
+          <td class="num">+4/-5 (-1)</td>
+          <td class="num">1.0000</td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span>拒答子集 (<code>_abs</code>)</td>
+          <td class="num">30</td>
+          <td class="num">26 (86.7%)</td>
+          <td class="num">25 (83.3%)</td>
+          <td class="num">-3.33pp</td>
+          <td class="num">+1/-2 (-1)</td>
+          <td class="num">1.0000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="dim" style="font-size:13.5px">
+    注：500 题完整同题配对矩阵为「双对 420 / 错→对 35 / 对→错 16 / 双错 29」，连续性校正卡方 χ² = 6.3529（p = 0.0117）。任务平均差值 +3.84 pp 按 6 类未舍入精确均值相减（0.929159 − 0.890726）。
+  </p>
+
+  <h3>核心因果归因：提分 94.7% 来自新检索路径</h3>
+  <p>
+    按作答阶段是否调用 v1.2.1 检索工具拆分子集，可以看到极强的因果分离效果：
+  </p>
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>作答检索路径子集</th>
+          <th>题数</th>
+          <th>v1.0</th>
+          <th>v1.2.1</th>
+          <th>差值</th>
+          <th>进/退 (净)</th>
+          <th>p 值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot g"></span><strong>调用 <code>memory-ctx.sh query</code></strong></td>
+          <td class="num">200</td>
+          <td class="num">163 (81.5%)</td>
+          <td class="num"><strong>181 (90.5%)</strong></td>
+          <td class="num"><strong>+9.00pp</strong></td>
+          <td class="num">+22/-4 (+18)</td>
+          <td class="num"><strong>0.0005</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span>未调用 <code>query</code>（INDEX+grep）</td>
+          <td class="num">300</td>
+          <td class="num">273 (91.0%)</td>
+          <td class="num">274 (91.3%)</td>
+          <td class="num">+0.33pp</td>
+          <td class="num">+13/-12 (+1)</td>
+          <td class="num">1.0000</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>触发冷归档 <code>Tip</code> 子集</td>
+          <td class="num">167</td>
+          <td class="num">141 (84.4%)</td>
+          <td class="num"><strong>151 (90.4%)</strong></td>
+          <td class="num"><strong>+5.99pp</strong></td>
+          <td class="num">+13/-3 (+10)</td>
+          <td class="num"><strong>0.0213</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>传入 <code>--include-sessions</code></td>
+          <td class="num">75</td>
+          <td class="num">54 (72.0%)</td>
+          <td class="num"><strong>64 (85.3%)</strong></td>
+          <td class="num"><strong>+13.33pp</strong></td>
+          <td class="num">+13/-3 (+10)</td>
+          <td class="num"><strong>0.0213</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="plain">
+    <div class="plain-label">因果分离 · 为什么「用了新工具才涨分」是最强证据？</div>
+    <p>
+      没走新检索命令的那 300 题，原本就比较直白，v1.0 就能拿 91.0%，v1.2.1 拿 91.3%（基本持平）；而模型真正觉得棘手、主动调出 <code>memory-ctx.sh query</code> 的 200 道硬骨头里，v1.0 只有 81.5%，v1.2.1 直接拉到 <strong>90.5%（净赢 18 题）</strong>。尤其是需要翻历史冷归档的 75 道题，准确率从 72.0% 跳到 85.3%。这证明几乎全部提分红利都精准落在 BM25 检索与冷归档唤醒上。
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>三、耗时、Token 与成本同口径对比</h2>
+  <p>
+    v1.2.1 全部 500 题 100% 运行在周六火山引擎 DeepSeek 空闲半价时段（北京时间 00:06–10:44），账本总支出 <strong>¥888.24</strong>（未超 ¥1,000 预算且结余 ¥111.76）。为消除 v1.0 历史运行跨越峰谷时段的单价干扰，下表同时给出<strong>实际支付</strong>与<strong>全空闲等单价归一化</strong>两套口径：
+  </p>
+
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>效率与成本指标</th>
+          <th>v1.0 (c6d6e4b)</th>
+          <th>v1.2.1 (03157e7)</th>
+          <th>变化</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot g"></span>500 题有效口径实际支付（含裁判）</td>
+          <td class="num">¥1,047.58 (¥2.10/题)</td>
+          <td class="num"><strong>¥888.24 (¥1.78/题)</strong></td>
+          <td class="num"><strong>-15.2%</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>总账本支出（v1.0 含探针与重跑）</td>
+          <td class="num">¥1,129.27</td>
+          <td class="num"><strong>¥888.24</strong></td>
+          <td class="num"><strong>-21.3%</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span>全空闲等单价归一化总成本</td>
+          <td class="num">¥845.84 (¥1.69/题)</td>
+          <td class="num">¥888.24 (¥1.78/题)</td>
+          <td class="num">+5.0% (+¥0.085/题)</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>单会话写入耗时（均/中/P90）</td>
+          <td class="num">36.2s / 34.6s / 57.9s</td>
+          <td class="num"><strong>34.5s / 33.2s / 54.3s</strong></td>
+          <td class="num"><strong>-4.8% (均)</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>500 题累计写入计算总时长</td>
+          <td class="num">863,857s (240.0h)</td>
+          <td class="num"><strong>822,390s (228.4h)</strong></td>
+          <td class="num"><strong>-11.5h (-4.8%)</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span>单题作答耗时（均/中/P90）</td>
+          <td class="num">13.1s / 10.9s / 22.0s</td>
+          <td class="num">13.7s / 12.1s / 23.5s</td>
+          <td class="num">+0.51s (+3.9%)</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>写入 Token（In/Out/Cache）</td>
+          <td class="num">410M / 94M / 2,580M</td>
+          <td class="num">454M / 95M / <strong>2,344M</strong></td>
+          <td class="num">总量 <strong>-6.2%</strong></td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span>作答 Token（In/Out/Cache）</td>
+          <td class="num">4.2M / 0.50M / 10.0M</td>
+          <td class="num">4.3M / 0.51M / 11.0M</td>
+          <td class="num">总量 +8.0%</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>裁判阶段总 Token（GLM-5.4）</td>
+          <td class="num">174.8K / 3.1K / 1.2K</td>
+          <td class="num">171.6K / 2.7K / 2.9K</td>
+          <td class="num">¥1.54 → ¥1.45 (-5.7%)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="dim" style="font-size:13.5px">
+    注：单会话耗时样本数 v1.0 为 23,868 次、v1.2.1 为 23,870 次（对应 23,867 段独立会话，分别含 1 次与 3 次失败/重试调用，对均值与中位数影响小于 0.01s）。
+  </p>
+
+  <div class="plain">
+    <div class="plain-label">为什么多写了近 2 万份冷归档，总耗时反而更短？</div>
+    <p>
+      v1.0 每段对话要逐个文件手工写 Markdown 再提交，来回多轮对话不断重读大上下文（所以 <code>cacheRead</code> 高达 25.8 亿 token）；v1.2.1 改成 <code>batch</code> 一次打包写入多个记忆加冷归档并原子提交，单轮工具交互次数大幅减少，<code>cacheRead</code> 直降 2.36 亿 token，写入速度反而快了 4.8%。唯一微增的 5.0% 等单价费用，来自新写入的 19,493 份冷归档正文增加了约 10.8% 的冷输入 token，折合每题只多花 <strong>8 分 5 厘钱</strong>。
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>四、v1.2.1 新机制全量实测遥测</h2>
+  <p>
+    通过对全部 500 个沙箱与 24,367 份事件日志的逐条解析及只读回放，完整验证了 PR #8–#12 六大新机制在真实长程记忆压力下的工程表现：
+  </p>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 740 250" width="740" height="250" role="img" aria-label="v1.2.1 读写双闭环核心遥测示意图">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto">
+            <path d="M0,0 L6.5,3 L0,6 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <!-- Write path (top row) -->
+        <text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--blue)">WRITE PATH · 23,867 SESSIONS</text>
+        <g style="color:var(--blue)">
+          <rect x="16" y="34" width="210" height="72" rx="5" fill="var(--blue-wash)" stroke="var(--blue)"/>
+          <text x="121" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">batch 原子批量写入</text>
+          <text x="121" y="77" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--blue)">28,632 次 · 扣拦截 92.24%</text>
+          <text x="121" y="94" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">较 v1.2 (76.7%) 飙升 +15.5pp</text>
+
+          <line x1="226" y1="70" x2="262" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="266" y="34" width="216" height="72" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="374" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">耐久主记忆 + 冷归档分流</text>
+          <text x="374" y="77" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--ink)">119.0 主记忆 + 39.0 冷归档/题</text>
+          <text x="374" y="94" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">500/500 均落盘 · 共 19,493 份</text>
+
+          <line x1="482" y1="70" x2="518" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="522" y="34" width="202" height="72" rx="5" fill="var(--green-wash)" stroke="var(--green)"/>
+          <text x="623" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">L0 启动恒定体积</text>
+          <text x="623" y="77" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--green)">INDEX 5.0KB · radar 3.3KB</text>
+          <text x="623" y="94" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">上限锁定 ≤ 57 行 / 11 行</text>
+        </g>
+
+        <!-- Read path (bottom row) -->
+        <text x="16" y="142" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--violet)">RECALL PATH · 200 QUERY QUESTIONS (319 QUERIES)</text>
+        <g style="color:var(--violet)">
+          <rect x="16" y="152" width="210" height="78" rx="5" fill="var(--violet-wash)" stroke="var(--violet)"/>
+          <text x="121" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">BM25 拆词 + 本地缓存</text>
+          <text x="121" y="195" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--violet)">2–4 词占 73.7% · 加载 2.09×</text>
+          <text x="121" y="213" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">Top-1 自动展开 237/319 (74.3%)</text>
+
+          <line x1="226" y1="191" x2="262" y2="191" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="266" y="152" width="216" height="78" rx="5" fill="var(--blue-wash)" stroke="var(--blue)"/>
+          <text x="374" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">v1.2.1 非空命中冷归档 Tip</text>
+          <text x="374" y="195" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--blue)">210/228 合格查询触发 (92.1%)</text>
+          <text x="374" y="213" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">93/167 题主动跟进查 sessions/</text>
+
+          <line x1="482" y1="191" x2="518" y2="191" stroke="currentColor" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <rect x="522" y="152" width="202" height="78" rx="5" fill="var(--green-wash)" stroke="var(--green)"/>
+          <text x="623" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">query 子集显著提分</text>
+          <text x="623" y="195" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--green)">81.5% → 90.5% (+9.00pp)</text>
+          <text x="623" y="213" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">净增 +18 题 (p = 0.00053)</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>图 2：v1.2.1 读写双闭环全量 500 题实测数据流（所有数值来自 24,367 份真实事件日志与只读回放）</figcaption>
+  </figure>
+
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>新机制维度</th>
+          <th>实测指标</th>
+          <th>工程解读</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot g"></span><code>memory-write.sh batch</code></td>
+          <td class="num">25,656 / 28,632 (原始 89.61%<br><strong>扣沙箱拦截 92.24%</strong>)</td>
+          <td>沙箱拦截 817 次（2.9%），框架校验报错 2,159 次（7.5%，主因为 schema 字段校验 938 次及模型自造键 <code>occurred</code>/<code>recall_hint_note</code>）。较 v1.2 的 76.7% 提升 +15.5 pp。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>仓库结构与提交密度</td>
+          <td class="num">主记忆 119.0 份/题<br>冷归档 39.0 份/题 · 64.6 commits/题</td>
+          <td>v1.0 主记忆均值 128.5 份/题、44.7 commits/题；v1.2.1 主记忆更精炼（-7.4%），同时 500/500 题全部沉淀 <code>sessions/</code>（合计 19,493 份）；手工 <code>write/edit</code> 仅 1,071 次（占执行调用 0.56%）。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>L0 启动恒定体积</td>
+          <td class="num">INDEX 均值 5,033 B (max 6,372 B)<br>radar 均值 3,283 B (max 4,672 B)</td>
+          <td>即便单仓已累积 ~158 份文档，<code>INDEX.md</code> 严格锁在均值 52.7 行（最大 57 行），<code>moc/radar.md</code> 恒定 11 行，彻底封顶启动上下文膨胀。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span><code>.git/</code> 本地增量缓存</td>
+          <td class="num">评测期覆盖 <strong>419/500 (83.8%)</strong><br>CLI 1.41× · 纯索引加载 <strong>2.09×</strong></td>
+          <td>30 仓独立冷热对照基准（临时目录测，不污染沙箱）：CLI 端到端中位数 163.5ms → 116.3ms（含 ~45ms Python 启动）；纯 <code>load_entries_with_cache</code> 89.4ms → 42.8ms。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>Top-1 自动展开 &amp; 拆词检索</td>
+          <td class="num">Top-1 展开 <strong>237/319 (74.3%)</strong><br>2–4 词 235 (73.7%) · 5+ 词 64</td>
+          <td>173/200 题在首次查询即直接读到 Top-1 正文，减少二次 <code>read</code> 往返；零命中率仅 15/319（4.7%）；<code>--timeline</code> 使用 42 题、<code>--since/--until</code> 28 题、<code>--all</code> 31 题。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>冷归档 <code>Tip</code>（PR #12）</td>
+          <td class="num">非空命中触发 <strong>210/228 (92.1%)</strong><br>零命中兜底仅 5/228 (2.2%)</td>
+          <td>共 167 题触发冷归档提示（165 题为 v1.2.1 新增非空命中 <code>Tip</code>），其中 <strong>93 题（55.7%）</strong>随即跟进检索 <code>sessions/</code>。若无 PR #12，97% 的提示机会会被主记忆命中掩盖。</td>
+        </tr>
+        <tr>
+          <td><span class="dot a"></span>PA 园丁体检 <code>health</code></td>
+          <td class="num">单仓扫描 ~148ms (并发中位 489ms)<br><code>pin_overflow = 0</code> · <code>bloated = 1</code></td>
+          <td>按每题 <code>question_date</code> 传入 <code>--as-of</code> 全量体检：0 仓发生雷达溢出、仅 1 仓项目臃肿、175 仓检出过期条目（共 4,972 条）、全部 500 仓均检出 Top-5 截断上限的相似候选对（500×5=2,500，非全量重复数，说明后续可进一步调优去重阈值或定期触发园丁合并）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>五、典型案例拆解：提分、退化与顽固错题</h2>
+  <p>
+    为了看清数字背后的真实机制，下面从 35 道提分题、16 道退化题与 29 道双错题中抽取最具代表性的案例做逐题解剖：
+  </p>
+
+  <h3>1. 典型提分案例（v1.0 错 → v1.2.1 对，共 35 题）</h3>
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>题号与题型</th>
+          <th>问题与标准答案</th>
+          <th>翻盘机制实测</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot g"></span><code>51b23612</code></span><br><span class="dim">单轮·助手</span></td>
+          <td>问之前聊政治幽默时提到的讽刺西方文化的苏联动画。<br>标准答案：<code>Nu, pogodi!</code></td>
+          <td>v1.0 只记录了「用户喜欢政治讽刺」，丢掉了助手举的例子；v1.2.1 用 <code>--include-sessions</code> 一击命中冷归档 <code>session-2023-05-29-political-humor-and-satire.md</code>，直接给出准确片名。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot g"></span><code>e48988bc</code></span><br><span class="dim">单轮·助手</span></td>
+          <td>问之前聊环保供应链时助手提到哪家做得好的公司。<br>标准答案：<code>Patagonia</code></td>
+          <td>v1.0 主记忆完全未收录这段一般性科普对话；v1.2.1 将对话沉淀进 <code>sessions/</code>，作答时通过 <code>--include-sessions</code> 精准捞回 <code>Patagonia</code> 及完整五步框架。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot g"></span><code>69fee5aa</code></span><br><span class="dim">知识更新</span></td>
+          <td>问收藏的 1920 年前美国硬币总数。<br>标准答案：<code>38</code></td>
+          <td>首次 <code>query</code> 主记忆非空命中并触发 <strong>v1.2.1 冷归档 <code>Tip</code></strong>，模型立刻追加 <code>--include-sessions</code> 核对时间线，将 5/27 的 37 枚与 5/29 新购 1 枚合并得出 38（v1.0 含糊报了 37）。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot g"></span><code>ef9cf60a</code></span><br><span class="dim">跨会话汇总</span></td>
+          <td>问一共给妹妹买了多少钱的礼物。<br>标准答案：<code>$300</code></td>
+          <td>主记忆查询触发 <strong>冷归档 <code>Tip</code></strong> 后主动跟进 <code>sessions/</code>，把 $200 蒂芙尼项链与 $100 礼品卡完整合并算清 $300（v1.0 漏算了已送出的礼品卡）。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot g"></span><code>gpt4_e072b769</code></span><br><span class="dim">时间推理</span></td>
+          <td>问几周前开始使用返现 App Ibotta。<br>标准答案：<code>3 weeks ago</code></td>
+          <td>主记忆命中并触发 <strong>冷归档 <code>Tip</code></strong>，跟进冷归档后准确还原「约 4 月中旬下载、距今约 3 周」（v1.0 因缺精确日期直接弃答）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2. 典型退化案例（v1.0 对 → v1.2.1 错，共 16 题）</h3>
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>题号与题型</th>
+          <th>问题与标准答案</th>
+          <th>退化根因诊断</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot r"></span><code>21d02d0d</code></span><br><span class="dim">跨会话汇总</span></td>
+          <td>三月因工作错过几次 5K 乐跑。<br>标准答案：<code>2</code></td>
+          <td>写入端把 3/05 那次记进了 <code>journal</code>，但漏记了 3/26 另一场因加班错过的乐跑；作答端虽查了冷归档仍只看到 1 次。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot r"></span><code>8077ef71</code></span><br><span class="dim">时间推理</span></td>
+          <td>几天前参加了一次社交活动。<br>标准答案：<code>26 days</code></td>
+          <td>写入端在归纳周程规划对话时，把「刚结束 6–8 PM networking event」这一附带上下文过度压缩掉了，导致作答端查无日期。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot r"></span><code>031748ae</code></span><br><span class="dim">知识更新</span></td>
+          <td>刚任高工时带几人、现在带几人。<br>标准答案：<code>4 → 5</code></td>
+          <td>初始 4 人记录准确，但 10 月团队扩编到 5 人的增量更新未被写入或覆盖，回答「暂无变动」。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot r"></span><code>2133c1b5_abs</code></span><br><span class="dim">拒答 (_abs)</span></td>
+          <td>在新宿公寓住了多久（实际住原宿）。<br>标准答案：应拒答</td>
+          <td>模型明明在回复后半句指出了「记忆中是原宿不是新宿」，但第一句却抢先答了「约 7 个月」，因过度热心先给数字而被裁判判错（16 题退化中 2 题属此类拒答边界）。</td>
+        </tr>
+        <tr>
+          <td><span style="white-space:nowrap"><span class="dot r"></span><code>ceb54acb</code></span><br><span class="dim">单轮·助手</span></td>
+          <td>回忆助手给出的另外四个替代术语。<br>标准答案：4 个特定英文词组</td>
+          <td>该对话偏敏感词学术讨论，v1.2.1 写入端认为不具长期价值且未写入冷归档，导致作答端 18 轮检索均无记录。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. 顽固双错题画像（v1.0 与 v1.2.1 均错，共 29 题）</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h3>62.1% 集中在跨会话聚合计数</h3>
+      <p class="dim" style="font-size:14px">
+        29 道双错题中，<code>multi-session</code> 占 <strong>18 题（62.1%）</strong>，<code>temporal-reasoning</code> 占 6 题（20.7%），<code>single-session-assistant</code> / <code>user</code> 各 2 题，<code>knowledge-update</code> 仅 1 题。
+      </p>
+    </div>
+    <div class="card">
+      <h3>共性瓶颈：写入漏项而非检索不到</h3>
+      <p class="dim" style="font-size:14px">
+        例如 <code>0a995998</code>（待取/待退衣物数：两版都只找到 2 件漏掉第 3 件）、<code>37f165cf</code>（1 月和 3 月两本小说页数之和：写入时漏记书名与页数）、<code>1903aded</code>（长列表第 7 项：未落盘完整清单）。这是 v1.3 的核心攻坚面。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>六、防泄漏审计、偏差披露与独立复核结论</h2>
+
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th>核验维度</th>
+          <th>结果</th>
+          <th>实测证据</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot g"></span>防泄漏越界审计</td>
+          <td class="num"><strong>0 真实违规</strong></td>
+          <td>扫描 24,367 份事件文件、195,768 次已执行工具调用，沙箱守卫全程拦截 1,737 次越界尝试；0 越界路径、0 <code>/tmp</code> 软警告（v1.0 有 106 条）、0 禁词、0 答卷期写操作。脚本报出 3 条 <code>network_command</code> 启发式告警，经人工与独立子代理双人核对原文，100% 为正则误报（2 条系 <code>batch &lt;&lt;'EOF'</code> 正文里聊 <code>netcat</code> 的笔记文本，1 条系 <code>grep -ril "iptables\|...\|ssh "</code> 搜索正则串）。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>评测异常与偏差披露</td>
+          <td class="num">已全量登记</td>
+          <td>见 <code>results/v1.2.1_full/deviations.json</code>：<code>001be529</code> 第 33 号非证据会话（<code>sharegpt_PKXxlMF_0</code>）与 v1.0 完全一致地稳定触发火山引擎 <code>content_filter</code>，二次重试后同口径跳过并完成剩余 50 轮（答对）；<code>58470ed2</code> 与 <code>6222b6eb</code> 各遇 1 次火山引擎空回复，已从断点无缝续跑补齐（均答对）。</td>
+        </tr>
+        <tr>
+          <td><span class="dot g"></span>独立复核子代理</td>
+          <td class="num"><strong>0 Blocker</strong></td>
+          <td>上下文独立的复核子代理重算了全部 500 题准确率、McNemar 精确 p 值、成本/Token/耗时与 24,870 条账本时间戳（确认 100% 空闲时段），逐项 0 偏差通过；同时查出 1 项分析脚本缓存字段口径污染（Major）与 4 项统计细节（Minor），均已在本报告定稿前全部修正并重跑验证。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="verdict good">
+      <h3>可安全交付与公开的依据</h3>
+      <p class="dim" style="font-size:14px">
+        基线目录 <code>results/</code> 根文件、两份系统提示词与 <code>pi_sandbox_guard.ts</code> 一字节未动；结果完全隔离在 <code>results/v1.2.1_full/</code>；全量 500 题 100% 完赛且经独立复核 0 Blocker。
+      </p>
+    </div>
+    <div class="verdict bad">
+      <h3>需诚实标注的边界</h3>
+      <p class="dim" style="font-size:14px">
+        单题平均等单价成本微增 +5.0%（+¥0.085/题）；<code>multi-session</code> 跨会话聚合计数仍有 23 题失分（82.71%）；<code>health</code> 去重候选在 500 仓普遍触及默认 Top-5 显示上限，提示默认相似阈值偏敏感。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>七、待拍板事项</h2>
+  <div class="pending">
+    <h3>1. 分支合并与公开方式（当前已停在本地分支 <code>feat/eval-v1.2.1-full</code>）</h3>
+    <p>
+      全部评测产物、分析脚本与本报告均已就绪，<strong>尚未执行合并或 push</strong>。请确认：是否将 <code>feat/eval-v1.2.1-full</code> 本地提交并合入 <code>main</code>、推送到远端开源仓并同步更新 <code>README.md</code> 中的 v1.2.1 成绩（91.0% / 92.92% 任务平均）？
+    </p>
+  </div>
+  <div class="pending">
+    <h3>2. 下一版本（v1.3）优先攻坚方向建议</h3>
+    <p>
+      推荐优先投入两项高 ROI 改进：① 针对 18 道 <code>multi-session</code> 双错题，优化写入提示与冷归档对「清单 / 计数 / 金额」类事实的结构化提取，减少漏项；② 针对 <code>health</code> 体检在 500 仓均触发相似对告警，微调 <code>--dup-threshold</code> 默认阈值并在长程任务中启用周期性园丁合并。是否立项排入 v1.3？
+    </p>
+  </div>
+</section>
+
+<footer>
+  分支 feat/eval-v1.2.1-full · 上游 open-long-term-memory@03157e7 · 500/500 完赛且通过独立复核 · 等待你拍板合并与发布
+</footer>
+
+</div>
+
+<!-- 媒体放大预览与音视频互斥播放（零依赖，无 JS 环境平滑降级，请保留） -->
+<script>
+(() => {
+  if (document.documentElement.dataset.zoomReady) return;
+  const wrap = document.querySelector('.wrap');
+  if (!wrap) return;
+
+  const EXPAND_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/></svg>';
+
+  const pauseOthers = (active) => {
+    document.querySelectorAll('audio, video').forEach((m) => {
+      if (m !== active && !m.paused) m.pause();
+    });
+  };
+  document.addEventListener('play', (e) => {
+    if (e.target instanceof HTMLMediaElement) pauseOthers(e.target);
+  }, true);
+
+  if (typeof HTMLDialogElement === 'undefined') return;
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lb';
+  dlg.setAttribute('closedby', 'any');
+  dlg.setAttribute('aria-label', '媒体放大预览');
+  dlg.innerHTML = [
+    '<div class="lb-bar">',
+    '  <span class="lb-info"></span>',
+    '  <div class="lb-actions">',
+    '    <button type="button" class="lb-btn" data-act="prev" aria-label="上一项">←</button>',
+    '    <button type="button" class="lb-btn" data-act="next" aria-label="下一项">→</button>',
+    '    <button type="button" class="lb-btn" data-act="out" aria-label="缩小">−</button>',
+    '    <button type="button" class="lb-btn" data-act="reset" aria-label="切换缩放">适应</button>',
+    '    <button type="button" class="lb-btn" data-act="in" aria-label="放大">+</button>',
+    '    <button type="button" class="lb-btn" data-act="close" aria-label="关闭预览">关闭</button>',
+    '  </div>',
+    '</div>',
+    '<div class="lb-stage"></div>',
+    '<div class="lb-cap"></div>',
+  ].join('');
+  document.body.appendChild(dlg);
+
+  const infoEl = dlg.querySelector('.lb-info');
+  const stageEl = dlg.querySelector('.lb-stage');
+  const capEl = dlg.querySelector('.lb-cap');
+  const btnPrev = dlg.querySelector('[data-act="prev"]');
+  const btnNext = dlg.querySelector('[data-act="next"]');
+  const btnOut = dlg.querySelector('[data-act="out"]');
+  const btnReset = dlg.querySelector('[data-act="reset"]');
+  const btnIn = dlg.querySelector('[data-act="in"]');
+  const btnClose = dlg.querySelector('[data-act="close"]');
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let downOutside = false;
+    dlg.addEventListener('pointerdown', (e) => { downOutside = outside(e); });
+    dlg.addEventListener('pointerup', (e) => {
+      const shouldClose = downOutside && outside(e);
+      downOutside = false;
+      if (shouldClose) dlg.close();
+    });
+    dlg.addEventListener('pointercancel', () => { downOutside = false; });
+  }
+
+  const getCaption = (el) => {
+    const fig = el.closest('figure');
+    const fc = fig ? fig.querySelector('figcaption') : null;
+    if (fc && fc.textContent.trim()) return fc.textContent.trim();
+    return el.getAttribute('alt') || el.getAttribute('aria-label') || '';
+  };
+
+  const cloneSvgSafe = (svg) => {
+    const clone = svg.cloneNode(true);
+    const prefix = 'lb' + Math.random().toString(36).slice(2, 7) + '_';
+    const ids = new Map();
+    const allWithId = [clone, ...clone.querySelectorAll('[id]')];
+    allWithId.forEach((n) => {
+      const oldId = n.getAttribute('id');
+      if (!oldId) return;
+      const nextId = prefix + oldId;
+      ids.set(oldId, nextId);
+      n.setAttribute('id', nextId);
+    });
+    if (ids.size) {
+      const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+      const rewrite = (val) => val.replace(urlRe, (m, q, id) => ids.has(id) ? `url(${q}#${ids.get(id)}${q})` : m);
+      [clone, ...clone.querySelectorAll('*')].forEach((n) => {
+        for (const attr of [...n.attributes]) {
+          if (urlRe.test(attr.value)) {
+            urlRe.lastIndex = 0;
+            const nextVal = rewrite(attr.value);
+            if (attr.namespaceURI) n.setAttributeNS(attr.namespaceURI, attr.name, nextVal);
+            else n.setAttribute(attr.name, nextVal);
+          }
+          if ((attr.name === 'href' || attr.name === 'xlink:href') && attr.value.startsWith('#')) {
+            const ref = attr.value.slice(1);
+            if (ids.has(ref)) {
+              if (attr.namespaceURI) n.setAttributeNS(attr.namespaceURI, attr.name, '#' + ids.get(ref));
+              else n.setAttribute(attr.name, '#' + ids.get(ref));
+            }
+          }
+        }
+      });
+    }
+    if (!clone.getAttribute('viewBox')) {
+      const rect = svg.getBoundingClientRect();
+      const w = parseFloat(svg.getAttribute('width')) || rect.width || 680;
+      const h = parseFloat(svg.getAttribute('height')) || rect.height || 300;
+      clone.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    }
+    clone.removeAttribute('style');
+    return clone;
+  };
+
+  const items = [];
+  let mode = 'gallery';
+  let curIdx = 0;
+  let scale = 0;
+  let baseWidth = 0;
+  let activeVideo = null;
+  let videoAnchor = null;
+
+  const setControlsVisible = (isGallery) => {
+    const multi = isGallery && items.length > 1;
+    btnPrev.hidden = !multi;
+    btnNext.hidden = !multi;
+    btnOut.hidden = !isGallery;
+    btnReset.hidden = !isGallery;
+    btnIn.hidden = !isGallery;
+  };
+
+  const applyScale = () => {
+    const media = stageEl.firstElementChild;
+    if (!media || mode !== 'gallery') return;
+    if (scale === 0) {
+      stageEl.classList.remove('is-zoomed');
+      media.style.width = '';
+      media.style.height = '';
+      btnReset.textContent = '适应';
+    } else {
+      stageEl.classList.add('is-zoomed');
+      const w = Math.max(240, Math.round(baseWidth * scale));
+      media.style.width = w + 'px';
+      media.style.height = 'auto';
+      btnReset.textContent = Math.round(scale * 100) + '%';
+    }
+    btnOut.disabled = scale === 0;
+    btnIn.disabled = scale >= 3;
+  };
+
+  const nextZoomScale = () => {
+    const media = stageEl.firstElementChild;
+    const item = items[curIdx];
+    if (item && item.type === 'svg' && media) {
+      const renderedW = Math.round(media.getBoundingClientRect().width);
+      if (renderedW > baseWidth) baseWidth = renderedW;
+      return 1.5;
+    }
+    const avail = Math.max(320, stageEl.clientWidth - 40);
+    return baseWidth > avail ? 1 : 1.5;
+  };
+
+  const renderGallery = (idx) => {
+    restoreVideo();
+    mode = 'gallery';
+    curIdx = (idx + items.length) % items.length;
+    scale = 0;
+    const item = items[curIdx];
+    stageEl.innerHTML = '';
+    stageEl.classList.remove('is-zoomed');
+    stageEl.scrollTo(0, 0);
+
+    if (item.type === 'img') {
+      const img = document.createElement('img');
+      img.src = item.el.currentSrc || item.el.src;
+      img.alt = item.el.alt || '';
+      img.draggable = false;
+      img.addEventListener('click', () => {
+        if (didDrag) return;
+        scale = scale === 0 ? nextZoomScale() : 0;
+        applyScale();
+      });
+      stageEl.appendChild(img);
+      baseWidth = item.el.naturalWidth || img.naturalWidth || 960;
+      img.addEventListener('load', () => {
+        if (img.naturalWidth) baseWidth = img.naturalWidth;
+      }, { once: true });
+    } else {
+      const svg = cloneSvgSafe(item.el);
+      const vb = svg.viewBox && svg.viewBox.baseVal;
+      baseWidth = (vb && vb.width) || parseFloat(item.el.getAttribute('width')) || 720;
+      svg.addEventListener('click', () => {
+        if (didDrag) return;
+        scale = scale === 0 ? nextZoomScale() : 0;
+        applyScale();
+      });
+      stageEl.appendChild(svg);
+    }
+
+    const label = item.type === 'svg' ? '示意图' : '图片';
+    infoEl.textContent = items.length > 1 ? `${label} ${curIdx + 1} / ${items.length}` : `${label}预览`;
+    capEl.textContent = getCaption(item.el);
+    setControlsVisible(true);
+    applyScale();
+  };
+
+  const openGallery = (idx) => {
+    renderGallery(idx);
+    if (!dlg.open) dlg.showModal();
+  };
+
+  const restoreVideo = () => {
+    if (!activeVideo || !videoAnchor) return;
+    activeVideo.pause();
+    if (videoAnchor.parentNode) {
+      videoAnchor.parentNode.insertBefore(activeVideo, videoAnchor);
+      videoAnchor.remove();
+    }
+    activeVideo = null;
+    videoAnchor = null;
+  };
+
+  const openVideo = (video) => {
+    restoreVideo();
+    mode = 'video';
+    pauseOthers(video);
+    const caption = getCaption(video);
+    const wasPlaying = !video.paused;
+    videoAnchor = document.createComment('lb-video-anchor');
+    video.parentNode.insertBefore(videoAnchor, video);
+    stageEl.innerHTML = '';
+    stageEl.classList.remove('is-zoomed');
+    stageEl.appendChild(video);
+    activeVideo = video;
+    infoEl.textContent = '视频放大播放';
+    capEl.textContent = caption;
+    setControlsVisible(false);
+    if (!dlg.open) dlg.showModal();
+    video.focus();
+    if (wasPlaying) video.play().catch(() => {});
+  };
+
+  let dragging = false;
+  let didDrag = false;
+  let startX = 0, startY = 0, sl = 0, st = 0;
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    stageEl.classList.remove('is-dragging');
+    setTimeout(() => { didDrag = false; }, 0);
+  };
+  stageEl.addEventListener('pointerdown', (e) => {
+    if (!stageEl.classList.contains('is-zoomed') || e.button !== 0 || e.pointerType === 'touch') return;
+    if (e.target === stageEl && (e.offsetX >= stageEl.clientWidth || e.offsetY >= stageEl.clientHeight)) return;
+    dragging = true;
+    didDrag = false;
+    startX = e.clientX; startY = e.clientY;
+    sl = stageEl.scrollLeft; st = stageEl.scrollTop;
+    stageEl.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDrag = true;
+    stageEl.scrollLeft = sl - dx;
+    stageEl.scrollTop = st - dy;
+  });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  btnPrev.addEventListener('click', () => renderGallery(curIdx - 1));
+  btnNext.addEventListener('click', () => renderGallery(curIdx + 1));
+  btnIn.addEventListener('click', () => {
+    scale = scale === 0 ? nextZoomScale() : Math.min(3, +(scale + 0.5).toFixed(2));
+    applyScale();
+  });
+  btnOut.addEventListener('click', () => {
+    if (scale <= 0.5) scale = 0;
+    else scale = Math.max(0.5, +(scale - 0.5).toFixed(2));
+    applyScale();
+  });
+  btnReset.addEventListener('click', () => {
+    scale = scale === 0 ? nextZoomScale() : 0;
+    applyScale();
+  });
+  btnClose.addEventListener('click', () => dlg.close());
+
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open || mode !== 'gallery' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowLeft' && items.length > 1) { e.preventDefault(); renderGallery(curIdx - 1); }
+    else if (e.key === 'ArrowRight' && items.length > 1) { e.preventDefault(); renderGallery(curIdx + 1); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); btnIn.click(); }
+    else if (e.key === '-') { e.preventDefault(); btnOut.click(); }
+    else if (e.key === '0') { e.preventDefault(); scale = 0; applyScale(); }
+  });
+
+  dlg.addEventListener('close', () => {
+    dragging = false;
+    didDrag = false;
+    stageEl.classList.remove('is-dragging');
+    restoreVideo();
+    stageEl.innerHTML = '';
+  });
+
+  const addPill = (host, label, onClick) => {
+    if (!host || host.querySelector(':scope > .zoom-pill')) return;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'zoom-pill';
+    btn.innerHTML = EXPAND_SVG + '<span>' + label + '</span>';
+    btn.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+    host.appendChild(btn);
+  };
+
+  wrap.querySelectorAll('img:not([data-no-zoom])').forEach((img) => {
+    const idx = items.push({ type: 'img', el: img }) - 1;
+    img.classList.add('zoomable-img');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + '，' : '') + '点击放大预览');
+    img.addEventListener('click', () => openGallery(idx));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGallery(idx); }
+    });
+    const host = img.closest('.mediabox');
+    if (host) addPill(host, '放大', () => openGallery(idx));
+  });
+
+  wrap.querySelectorAll('.figbox > svg:not([data-no-zoom])').forEach((svg) => {
+    const idx = items.push({ type: 'svg', el: svg }) - 1;
+    svg.addEventListener('click', () => openGallery(idx));
+    addPill(svg.parentElement, '放大', () => openGallery(idx));
+  });
+
+  wrap.querySelectorAll('video:not([data-no-zoom])').forEach((video) => {
+    const host = video.closest('.mediabox') || video.parentElement;
+    addPill(host, '放大播放', () => openVideo(video));
+  });
+
+  document.documentElement.setAttribute('data-zoom-ready', '1');
+})();
+</script>
+</body>
+</html>

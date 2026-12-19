@@ -57,6 +57,10 @@ def build_template(force: bool = False) -> Path:
     if moc.exists():
         shutil.rmtree(moc)
     moc.mkdir()
+    for extra_dir in ("sessions", "inbox"):
+        ed = target / extra_dir
+        if ed.exists():
+            shutil.rmtree(ed)
     index = target / "INDEX.md"
     if index.exists():
         index.unlink()
@@ -133,12 +137,19 @@ def sandbox_stats(path: Path) -> dict:
                 n += 1
                 files += 1
         counts[name] = n
+    session_notes = 0
+    sessions_dir = path / "sessions"
+    if sessions_dir.exists():
+        for p in sessions_dir.rglob("*.md"):
+            if not p.name.startswith("."):
+                session_notes += 1
     r = git(path, "rev-list", "--count", "HEAD")
     commits = int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else None
     r = git(path, "log", "-1", "--format=%H")
     head = r.stdout.strip() if r.returncode == 0 else None
     return {
         "memory_files": files,
+        "session_notes": session_notes,
         "by_type_dir": counts,
         "commits": commits,
         "head": head,
