@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-19T02:45:56.333700+00:00",
+  "pi_version": "1.10.0",
+  "python": "3.12.0",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "upstream": {
+    "repo": "https://github.com/kulebbb/open-long-term-memory",
+    "commit": "03157e7c8881a89f6ee919b01322dbdc00aa05ee",
+    "dirty": false
+  },
+  "longmemeval": {
+    "repo": "https://github.com/xiaowu0162/LongMemEval",
+    "commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc"
+  },
+  "dataset": {
+    "name": "longmemeval_s_cleaned.json",
+    "source": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "questions": 500
+  },
+  "models": {
+    "system": {
+      "id": "volcengine/deepseek-v4-1-flash-261017",
+      "provider": "magpie",
+      "thinking": "high",
+      "price_usd_catalog_per_million": {
+        "cacheRead": 0.00299,
+        "cacheWrite": 0,
+        "input": 0.14972,
+        "output": 0.59886
+      },
+      "official_cny_price_per_million": {
+        "offpeak": {
+          "input": 1.0,
+          "cacheRead": 0.02,
+          "output": 4.0,
+          "cacheWrite": 0.0
+        },
+        "peak": {
+          "input": 2.0,
+          "cacheRead": 0.04,
+          "output": 8.0,
+          "cacheWrite": 0.0
+        }
+      }
+    },
+    "judge": {
+      "id": "volcengine/glm-5-4-261123",
+      "reasoning_effort": "none",
+      "max_tokens": 128,
+      "price_usd_catalog_per_million": {
+        "cacheRead": 0.29952,
+        "cacheWrite": 0,
+        "input": 1.19808,
+        "output": 4.19328
+      },
+      "official_cny_price_per_million": {
+        "flat": {
+          "input": 8.0,
+          "cacheRead": 2.0,
+          "output": 28.0,
+          "cacheWrite": 0.0
+        }
+      }
+    }
+  },
+  "harness": {
+    "frame": "pi RPC mode; one fresh pi session per historical conversation session; a fresh pi process and session for answering",
+    "skills": [
+      "write-long-term-memory",
+      "recall-long-term-memory"
+    ],
+    "tools": "read,bash,edit,write",
+    "ingest_system_prompt_sha256": "49bc50c5020e3f33dc24f210c510b55d92d5835c500015972ec876a7bc295cf4",
+    "answer_system_prompt_sha256": "204a7481ba263504157d1605cf819a195617615128a612510731ea4b68ab9da6",
+    "judge_prompt_source": "third_party/LongMemEval/src/evaluation/evaluate_qa.py::get_anscheck_prompt"
+  },
+  "budget": {
+    "limit_cny": 1000.0,
+    "stop_reserve_cny": 20.0,
+    "stop_threshold_cny": 980.0,
+    "legacy_usd_cny_rate": 7.2,
+    "ledger_total_cny": 888.2405,
+    "cost_basis": "Volcengine Ark official CNY list prices × provider-reported tokens (DeepSeek V4.1 Flash peak/off-peak by Beijing completion time; GLM-5.4 flat); legacy modelsell Claude uses pi USD catalog cost × 7.2. Not a Volcengine invoice; cache storage/storage fees and discounts are not included."
+  }
+}
